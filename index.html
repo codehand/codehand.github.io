@@ -39,7 +39,8 @@ img,svg{display:block}
 .skip:focus{left:12px;top:12px}
 .btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.0625rem;line-height:1.2;color:var(--ink);background:var(--amb);padding:17px 26px;text-decoration:none;box-shadow:6px 6px 0 var(--ambd);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ambd)}
-.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ambd)}
+.btn.alt{background:var(--sky);box-shadow:6px 6px 0 #0a86b8}.btn.alt:hover{box-shadow:4px 4px 0 #0a86b8}
+.btn:active,.btn.alt:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ambd)}
 
 /* hero: sky above, factory floor below */
 .sky{background:var(--sky);color:var(--ink);overflow:hidden;position:relative}
@@ -51,7 +52,7 @@ img,svg{display:block}
 .lead{background:var(--ink);padding-block:clamp(36px,5vw,72px) clamp(64px,8vw,120px)}
 .lead .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
 .lead p{font-size:1.25rem;line-height:1.5;color:#e4e0ff}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:28px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:20px 22px;margin-top:28px}
 
 /* the line you can use */
 .try{background:var(--vio);padding-block:clamp(64px,9vw,128px) clamp(56px,8vw,112px);overflow:hidden}
@@ -219,7 +220,7 @@ body{font-size:1.0625rem}
     <h1>I take business problems from PRD to release.</h1>
     <div>
       <p>I am Mofy, a business builder in Ho Chi Minh City. AI agents do the building. I write the brief, hold the gates and sign off the release.</p>
-      <div class="go"><a class="btn" href="#process">Try it with your problem</a><a href="#work">See finished work</a></div>
+      <div class="go"><a class="btn" href="#process">Try it with your problem</a><a class="btn alt" href="./pages/mission.html">Agent console</a></div>
     </div>
   </div>
 </section>
