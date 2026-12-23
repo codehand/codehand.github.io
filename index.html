@@ -1,759 +1,333 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./assets/js/support.js"></script>
+<title>Mofy, business builder: from PRD to release with AI agents</title>
+<meta name="description" content="I take business problems from PRD to release, with AI agents doing the building and me holding the gates. Based in Ho Chi Minh City.">
+<meta property="og:title" content="Mofy, business builder">
+<meta property="og:description" content="From PRD to release, with AI agents doing the building and a person holding every gate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codehand.github.io/">
+<meta property="og:image" content="https://codehand.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16d5ff">
+<link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLXEWJM74K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LLXEWJM74K');</script>
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(./assets/fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(./assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(./assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+:root{--sky:#16d5ff;--ink:#0c0a33;--vio:#5b3ff0;--viod:#2a1a94;--amb:#ffbc5e;--ambd:#e08a1e;--grn:#2fd06b;--pnk:#ff9ed2;--wht:#fff;--pad:clamp(20px,5vw,72px);--max:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--wht);font:400 1.125rem/1.55 "Space Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,5.4rem);line-height:.98}
+h2{font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1.02}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+img,svg{display:block}
+:focus-visible{outline:4px solid var(--amb);outline-offset:3px}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--wht);color:var(--ink);padding:12px 18px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.0625rem;line-height:1.2;color:var(--ink);background:var(--amb);padding:17px 26px;text-decoration:none;box-shadow:6px 6px 0 var(--ambd);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ambd)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ambd)}
+
+/* hero: sky above, factory floor below */
+.sky{background:var(--sky);color:var(--ink);overflow:hidden;position:relative}
+.nav{display:flex;align-items:center;gap:clamp(16px,3vw,36px);padding-block:22px;font-weight:500}
+.nav a{text-decoration:none;padding-block:8px}
+.nav a:hover{text-decoration:underline}
+.nav .home{font-weight:700;font-size:1.25rem;margin-right:auto}
+.line{width:min(100%,1060px);margin-inline:auto;overflow:visible;margin-top:clamp(8px,1vw,20px)}
+.lead{background:var(--ink);padding-block:clamp(36px,5vw,72px) clamp(64px,8vw,120px)}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.lead p{font-size:1.25rem;line-height:1.5;color:#e4e0ff}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:28px}
+
+/* the line you can use */
+.try{background:var(--vio);padding-block:clamp(64px,9vw,128px) clamp(56px,8vw,112px);overflow:hidden}
+.try .intro{max-width:56ch;margin-top:18px;font-size:1.25rem;color:#eeeaff}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 0;border:0;padding:0;min-width:0}
+.pick{cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick span{display:block;height:100%;padding:18px 20px;background:var(--viod)}
+.pick b{display:block;font-size:1.3125rem;letter-spacing:-.02em}
+.pick small{display:block;font-size:1rem;color:#d3caff;margin-top:2px}
+.pick:hover span{background:#23157f}
+.pick input:checked+span{background:var(--wht);color:var(--ink)}
+.pick input:checked+span small{color:#4a4470}
+.pick input:focus-visible+span{outline:4px solid var(--amb);outline-offset:3px}
+.own{display:flex;gap:14px;margin-top:14px}
+.own label{flex:1;min-width:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.own input{width:100%;font:500 1.125rem/1.2 "Space Grotesk",sans-serif;color:var(--ink);background:var(--wht);border:0;border-radius:0;padding:18px 20px}
+.own input::placeholder{color:#6a6594}
+.run{position:relative;margin-top:clamp(48px,6vw,84px)}
+.stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:18px}
+.bay{position:relative;height:122px;margin-bottom:46px}
+.stations::before{content:"";position:absolute;left:-50vw;right:-50vw;top:122px;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--ink);animation:roll 1.6s linear infinite}
+@keyframes roll{to{background-position:70px 0,0 0}}
+.prop{position:absolute;bottom:0;right:0;width:min(100%,166px);height:auto;overflow:visible;opacity:.25;transition:opacity .2s}
+.on .prop{opacity:1;animation:hop .42s}
+@keyframes hop{40%{transform:translateY(-14px);animation-timing-function:ease-in}}
+.station h3{font-size:1.625rem;line-height:1.1}
+.station p{margin-top:8px;font-size:1.0625rem;line-height:1.42;color:#efeaff}
+.paw{position:absolute;width:52px;right:0;top:-14px;opacity:0;transform:scale(2.2)}
+.on .paw{opacity:1;transform:none;transition:transform .2s cubic-bezier(.7,0,1,.6) .5s,opacity .05s .5s}
+.runner{position:absolute;left:0;top:0;width:66px;transform:translate(-120px,60px);transition:transform .75s cubic-bezier(.5,0,.3,1)}
+.runner svg{width:100%;overflow:visible}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:clamp(36px,5vw,60px)}
+.after p{max-width:44ch;font-size:1.25rem;line-height:1.4}
+
+/* finished work, one colour each */
+.job{padding-block:clamp(56px,7vw,104px)}
+.job .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.job img{width:100%;height:auto}
+.job h3{font-size:clamp(2rem,3.8vw,3.25rem);line-height:1.02}
+.job dl{margin-top:26px;display:grid;gap:18px}
+.job dt{font-weight:700;font-size:1.0625rem}
+.job dd{font-size:1.125rem;line-height:1.48}
+.job .link{display:inline-block;margin-top:26px;font-weight:700}
+.workhead{padding-top:clamp(64px,9vw,128px)}
+.kanban{background:var(--ink)}.kanban dd{color:#d9d4f7}
+.tank{background:var(--grn);color:var(--ink)}
+.orchid{background:var(--pnk);color:var(--ink)}
+.flip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip .pic{order:2}
+.older{background:var(--ink);padding-block:clamp(52px,6vw,88px)}
+.older ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:26px}
+.older h3{font-size:1.75rem}
+.older b{display:block;font-size:1.1875rem}
+.older li{color:#d9d4f7;font-size:1.0625rem;line-height:1.5}
+.older b,.older a{color:var(--wht)}
+
+/* the tower */
+.jobs{background:var(--amb);color:var(--ink);padding-top:clamp(64px,9vw,128px);overflow:hidden}
+.jobs .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,5vw,76px)}
+.jobs .say{position:sticky;top:48px;align-self:start;padding-bottom:48px}
+.jobs .say p{margin-top:18px;font-size:1.1875rem;max-width:36ch}
+.tower{position:relative;background:var(--vio);padding:14px 14px 14px 104px;box-shadow:16px 16px 0 var(--viod);color:var(--wht)}
+.shaft{position:absolute;left:14px;top:14px;bottom:14px;width:78px;background:linear-gradient(var(--vio),var(--vio)) 50% 0/4px 100% no-repeat var(--ink)}
+.lift{position:absolute;left:4px;top:0;width:70px;height:82px;background:var(--sky);border:7px solid var(--wht);border-bottom-color:var(--grn);transition:transform .7s cubic-bezier(.5,0,.3,1);display:grid;align-items:end;justify-items:center}
+.lift svg{width:50px;overflow:visible}
+.floor+.floor{margin-top:10px}
+.floor{background:var(--ink);transition:background .25s}
+.floor.lit{background:#4630cf}
+.floor button{width:100%;min-height:82px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0 18px 0 20px}
+.floor button:hover{background:rgba(255,255,255,.07)}
+.who{align-self:center;padding-block:10px}
+.who b{display:block;font-size:clamp(1.375rem,2.3vw,1.75rem);line-height:1.1;letter-spacing:-.02em}
+.who span{font-size:1.0625rem;color:#e4deff}.who i{font-style:normal}.who i::before{content:", "}
+.room{width:150px;flex:none;height:auto;overflow:visible;opacity:.34;transition:opacity .25s}
+.lit .room{opacity:1;animation:hop .42s}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s;visibility:hidden}
+.more p{overflow:hidden;min-height:0;padding-inline:20px;font-size:1.125rem;line-height:1.45;max-width:58ch}
+.lit .more{grid-template-rows:1fr;visibility:visible}
+.lit .more p{padding-block:4px 20px}
+.ground{height:44px;background:var(--ink);margin-top:0}
+
+/* close */
+.end{background:var(--sky);color:var(--ink)}
+.end .top{padding-block:clamp(64px,9vw,128px) 0}
+.end .mail{display:inline-block;font-weight:700;letter-spacing:-.03em;font-size:clamp(1.45rem,5vw,4rem);line-height:1.1;margin-top:28px;overflow-wrap:anywhere}
+.sit{width:92px;margin-top:clamp(40px,6vw,80px);margin-left:auto}
+.sit svg{width:100%;overflow:visible}
+.foot{background:var(--ink);color:var(--wht);padding-block:26px 34px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;font-weight:500}
+.foot span{margin-right:auto;padding-block:4px}
+.foot a{padding-block:4px}
+
+
+.mv{animation:mv 4s infinite}@keyframes mv{0%,56%{transform:none;animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{transform:translateX(325px)}}
+.drop{animation:drop 4s infinite}@keyframes drop{0%{transform:translateY(-112px)}9%{transform:translateY(-112px);animation-timing-function:cubic-bezier(.6,0,1,.6)}22%{transform:none;animation-timing-function:ease-out}26%{transform:translateY(-9px);animation-timing-function:ease-in}31%,100%{transform:none}}
+.press{animation:press 4s infinite}@keyframes press{0%,14%{transform:none;animation-timing-function:cubic-bezier(.7,0,1,.5)}22%,28%{transform:translateY(38px)}42%,100%{transform:none}}
+.mark{animation:mark 4s infinite}@keyframes mark{0%,21.9%{opacity:0}22%,100%{opacity:1}}
+.scan{animation:scan 4s infinite}@keyframes scan{0%,6%{transform:translateX(-84px);opacity:0}7%{transform:translateX(-84px);opacity:1}28%{transform:translateX(84px)}49%{transform:translateX(-84px);opacity:1}50%,100%{transform:translateX(-84px);opacity:0}}
+.tread{animation:tread 4s infinite}@keyframes tread{0%,56%{transform:none;animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{transform:translateX(325px)}}
+.ok{animation:ok 4s infinite}@keyframes ok{0%,4%{opacity:.18}8%,60%{opacity:1}72%,100%{opacity:.18}}
+.busy{animation:busy 4s infinite}@keyframes busy{0%,4%{opacity:1}8%,60%{opacity:.25}72%,100%{opacity:1}}
+.tail{transform-origin:0 0;animation:tail 2.6s ease-in-out infinite alternate}@keyframes tail{0%,30%{transform:rotate(0)}100%{transform:rotate(-24deg)}}
+.eye{animation:eye 5.2s infinite}@keyframes eye{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.c0,.c1,.c2{animation:cyc 12s infinite step-end}.c1{animation-delay:-8s}.c2{animation-delay:-4s}@keyframes cyc{0%{opacity:1}33.333%,100%{opacity:0}}
+.c1,.c2{opacity:0}
+.puff{animation:puff 4s linear infinite;transform-origin:0 0}@keyframes puff{0%{transform:translate(0,26px) scale(.35)}100%{transform:translate(46px,-92px) scale(1.25)}}
+
+.bar{transform-origin:-17px 0;animation:bar 2.4s ease-in-out infinite}@keyframes bar{0%{transform:scaleX(.05)}75%,100%{transform:none}}
+.hoist{animation:hoist 1.2s ease-in-out infinite alternate}@keyframes hoist{0%,15%{transform:none}100%{transform:translateY(-16px)}}
+.prop .scan{animation:scan2 1.5s ease-in-out infinite alternate}@keyframes scan2{0%{transform:translateY(-34px)}100%{transform:translateY(36px)}}
+.steam{animation:steam 2.4s ease-in-out infinite alternate}@keyframes steam{0%{transform:translateX(-3px)}100%{transform:translateX(3px)}}
+.led{animation:led 1.1s steps(1) infinite}@keyframes led{0%{opacity:1}50%,100%{opacity:.25}}
+
+@media (max-width:1080px){.stations{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}
+.stations::before{display:none}
+.bay::after{content:"";position:absolute;left:-60vw;right:-60vw;top:100%;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--ink);z-index:0}}
+@media (max-width:860px){
+.lead .wrap,.job .wrap,.flip .wrap,.jobs .wrap{grid-template-columns:minmax(0,1fr)}
+.jobs .say{position:static;padding-bottom:0}
+.flip .pic{order:0}
+.older ul{grid-template-columns:minmax(0,1fr)}
+.picks{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (max-width:620px){
+body{font-size:1.0625rem}
+.nav{gap:18px;font-size:1rem}.nav .opt{display:none}
+.own{flex-direction:column}.own .btn{align-self:flex-start}
+.stations{grid-template-columns:minmax(0,1fr);row-gap:34px}
+.bay{margin-bottom:38px;height:112px}
+.prop{right:auto;left:84px;width:176px}
+.paw{right:auto;left:270px}
+.tower{padding-left:70px;margin-right:16px}.shaft{left:10px;width:52px}.lift{left:2px;width:48px;border-width:5px}.lift svg{width:36px}
+.floor button{padding-inline:14px 6px}.room{width:92px}
+.who span{font-size:1rem;line-height:1.35;display:block}.who i{display:block}.who i::before{content:none!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-  <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
-  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
-  <title>Mofy Factory — Senior Golang Engineer</title>
-  <meta name="description" content="Senior backend engineer — {{ yearsExperience }} years designing, assembling and shipping scalable Golang systems, AI workflows and automation modules.">
-  <meta property="og:title" content="Mofy Factory — Senior Golang Engineer">
-  <meta property="og:description" content="Senior backend engineer — {{ yearsExperience }} years designing, assembling and shipping scalable Golang systems, AI workflows and automation modules.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://codehand.github.io/">
-  <meta property="og:image" content="https://codehand.github.io/assets/img/mofy.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <style>
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: #080A0F; }
-    body::after {
-      content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.05;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
-    }
-    @keyframes beltMove { to { background-position: 56px 0; } }
-    @keyframes beltMoveRev { to { background-position: -56px 0; } }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-    @keyframes blink { 50% { opacity: 0.25; } }
-    @keyframes scanY { 0% { top: 0%; } 100% { top: calc(100% - 2px); } }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-    ::selection { background: rgba(22,213,255,0.35); color: #ffffff; }
-  </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLXEWJM74K"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-LLXEWJM74K');
-  </script>
-</helmet>
-
-<div data-screen-label="AI Factory Portfolio" style="font-family: 'Inter', sans-serif; background: #080A0F; color: #E8EDF5; min-height: 100vh; overflow-x: hidden; position: relative;">
-
-  <!-- ======================= FIXED NAV ======================= -->
-  <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 14px 40px; background: rgba(8,10,15,0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.07);">
-    <a href="#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-      <span style="width: 10px; height: 10px; border-radius: 50%; background: #16d5ff; box-shadow: 0 0 12px rgba(22,213,255,0.9); animation: blink 2.4s ease-in-out infinite;"></span>
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.04em; color: #E8EDF5;">MOFY<span style="color: #16d5ff;">.FACTORY</span></span>
-    </a>
-    <div style="display: flex; align-items: center; gap: 28px;">
-      <a href="#modules" style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: #8e9ba8; text-decoration: none;" style-hover="color: #16d5ff;">MODULES</a>
-      <a href="#inspection" style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: #8e9ba8; text-decoration: none;" style-hover="color: #16d5ff;">INSPECTION</a>
-      <a href="#contact" style="font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: #8e9ba8; text-decoration: none;" style-hover="color: #16d5ff;">CONTACT</a>
-      <a href="https://github.com/codehand" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; border: 1px solid rgba(22,213,255,0.4); background: rgba(22,213,255,0.08); color: #16d5ff; font-size: 13px; font-weight: 600; text-decoration: none;" style-hover="background: rgba(22,213,255,0.18); box-shadow: 0 0 20px rgba(22,213,255,0.25);">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"></path></svg>
-        GITHUB
-      </a>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sky">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="home" href="#main">Mofy</a>
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a class="opt" href="#jobs">Experience</a>
+    <a href="#contact">Contact</a>
   </nav>
+  <svg class="line" viewBox="0 -44 1280 530" role="img" aria-label="The letters M, O, F and Y as machines on one production line. M drops a crate, O scans it, F stamps it, Y lights up green."><defs><clipPath id="h"><path d="M528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z"/></clipPath><clipPath id="b"><rect x="150" y="384" width="4200" height="38"/></clipPath><clipPath id="m"><rect x="188" y="286" width="4200" height="300"/></clipPath></defs>
+<circle cx="86" cy="62" r="20" fill="#ffffff" class="puff" style="animation-delay:-0s;transform-origin:86px 62px"/><circle cx="86" cy="62" r="20" fill="#ffffff" class="puff" style="animation-delay:-1.33s;transform-origin:86px 62px"/><circle cx="86" cy="62" r="20" fill="#ffffff" class="puff" style="animation-delay:-2.66s;transform-origin:86px 62px"/><rect x="68" y="58" width="36" height="30" fill="#2a1a94"/><rect x="-3000" y="470" width="8000" height="60" fill="#0c0a33"/>
+<path d="M134 196L188 286H242L296 196V476H134Z" fill="#0c0a33"/><rect x="150" y="384" width="4200" height="38" fill="#0c0a33"/><g clip-path="url(#b)"><g class="tread"><rect x="-350" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-285" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-220" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-155" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-90" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-25" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="40" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="105" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="170" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="235" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="300" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="365" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="430" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="495" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="560" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="625" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="690" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="755" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="820" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="885" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="950" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1015" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1080" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1145" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1210" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1275" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1340" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1405" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1470" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1535" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1600" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1665" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1730" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1795" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1860" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1925" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1990" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2055" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2120" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2185" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2250" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2315" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2380" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2445" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2510" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2575" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2640" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2705" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2770" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2835" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2900" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2965" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3030" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3095" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3160" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3225" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3290" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3355" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3420" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3485" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3550" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3615" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3680" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3745" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3810" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3875" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3940" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="4005" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="4070" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="4135" y="384" width="30" height="6" fill="#ffbc5e"/></g><circle cx="170" cy="403" r="8" fill="#16d5ff"/><circle cx="220" cy="403" r="8" fill="#16d5ff"/><circle cx="270" cy="403" r="8" fill="#16d5ff"/><circle cx="320" cy="403" r="8" fill="#16d5ff"/><circle cx="370" cy="403" r="8" fill="#16d5ff"/><circle cx="420" cy="403" r="8" fill="#16d5ff"/><circle cx="470" cy="403" r="8" fill="#16d5ff"/><circle cx="520" cy="403" r="8" fill="#16d5ff"/><circle cx="570" cy="403" r="8" fill="#16d5ff"/><circle cx="620" cy="403" r="8" fill="#16d5ff"/><circle cx="670" cy="403" r="8" fill="#16d5ff"/><circle cx="720" cy="403" r="8" fill="#16d5ff"/><circle cx="770" cy="403" r="8" fill="#16d5ff"/><circle cx="820" cy="403" r="8" fill="#16d5ff"/><circle cx="870" cy="403" r="8" fill="#16d5ff"/><circle cx="920" cy="403" r="8" fill="#16d5ff"/><circle cx="970" cy="403" r="8" fill="#16d5ff"/><circle cx="1020" cy="403" r="8" fill="#16d5ff"/><circle cx="1070" cy="403" r="8" fill="#16d5ff"/><circle cx="1120" cy="403" r="8" fill="#16d5ff"/><circle cx="1170" cy="403" r="8" fill="#16d5ff"/><circle cx="1220" cy="403" r="8" fill="#16d5ff"/><circle cx="1270" cy="403" r="8" fill="#16d5ff"/><circle cx="1320" cy="403" r="8" fill="#16d5ff"/><circle cx="1370" cy="403" r="8" fill="#16d5ff"/><circle cx="1420" cy="403" r="8" fill="#16d5ff"/><circle cx="1470" cy="403" r="8" fill="#16d5ff"/><circle cx="1520" cy="403" r="8" fill="#16d5ff"/><circle cx="1570" cy="403" r="8" fill="#16d5ff"/><circle cx="1620" cy="403" r="8" fill="#16d5ff"/><circle cx="1670" cy="403" r="8" fill="#16d5ff"/><circle cx="1720" cy="403" r="8" fill="#16d5ff"/><circle cx="1770" cy="403" r="8" fill="#16d5ff"/><circle cx="1820" cy="403" r="8" fill="#16d5ff"/><circle cx="1870" cy="403" r="8" fill="#16d5ff"/><circle cx="1920" cy="403" r="8" fill="#16d5ff"/><circle cx="1970" cy="403" r="8" fill="#16d5ff"/><circle cx="2020" cy="403" r="8" fill="#16d5ff"/><circle cx="2070" cy="403" r="8" fill="#16d5ff"/><circle cx="2120" cy="403" r="8" fill="#16d5ff"/><circle cx="2170" cy="403" r="8" fill="#16d5ff"/><circle cx="2220" cy="403" r="8" fill="#16d5ff"/><circle cx="2270" cy="403" r="8" fill="#16d5ff"/><circle cx="2320" cy="403" r="8" fill="#16d5ff"/><circle cx="2370" cy="403" r="8" fill="#16d5ff"/><circle cx="2420" cy="403" r="8" fill="#16d5ff"/><circle cx="2470" cy="403" r="8" fill="#16d5ff"/><circle cx="2520" cy="403" r="8" fill="#16d5ff"/><circle cx="2570" cy="403" r="8" fill="#16d5ff"/><circle cx="2620" cy="403" r="8" fill="#16d5ff"/><circle cx="2670" cy="403" r="8" fill="#16d5ff"/><circle cx="2720" cy="403" r="8" fill="#16d5ff"/><circle cx="2770" cy="403" r="8" fill="#16d5ff"/><circle cx="2820" cy="403" r="8" fill="#16d5ff"/><circle cx="2870" cy="403" r="8" fill="#16d5ff"/><circle cx="2920" cy="403" r="8" fill="#16d5ff"/><circle cx="2970" cy="403" r="8" fill="#16d5ff"/><circle cx="3020" cy="403" r="8" fill="#16d5ff"/><circle cx="3070" cy="403" r="8" fill="#16d5ff"/><circle cx="3120" cy="403" r="8" fill="#16d5ff"/><circle cx="3170" cy="403" r="8" fill="#16d5ff"/><circle cx="3220" cy="403" r="8" fill="#16d5ff"/><circle cx="3270" cy="403" r="8" fill="#16d5ff"/><circle cx="3320" cy="403" r="8" fill="#16d5ff"/><circle cx="3370" cy="403" r="8" fill="#16d5ff"/><circle cx="3420" cy="403" r="8" fill="#16d5ff"/><circle cx="3470" cy="403" r="8" fill="#16d5ff"/><circle cx="3520" cy="403" r="8" fill="#16d5ff"/><circle cx="3570" cy="403" r="8" fill="#16d5ff"/><circle cx="3620" cy="403" r="8" fill="#16d5ff"/><circle cx="3670" cy="403" r="8" fill="#16d5ff"/><circle cx="3720" cy="403" r="8" fill="#16d5ff"/><circle cx="3770" cy="403" r="8" fill="#16d5ff"/><circle cx="3820" cy="403" r="8" fill="#16d5ff"/><circle cx="3870" cy="403" r="8" fill="#16d5ff"/><circle cx="3920" cy="403" r="8" fill="#16d5ff"/><circle cx="3970" cy="403" r="8" fill="#16d5ff"/><circle cx="4020" cy="403" r="8" fill="#16d5ff"/><circle cx="4070" cy="403" r="8" fill="#16d5ff"/><circle cx="4120" cy="403" r="8" fill="#16d5ff"/><circle cx="4170" cy="403" r="8" fill="#16d5ff"/></g><g clip-path="url(#m)"><g class="mv"><g class="drop"><rect x="176.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="176.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="176.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="208" y="306" width="14" height="27" fill="#ffffff"/></g></g><g class="mv"><rect x="501.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="501.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="501.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="533" y="306" width="14" height="27" fill="#ffffff"/></g><g class="mv"><rect x="826.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="826.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="826.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="858" y="306" width="14" height="27" fill="#ffffff"/><g class="mark"><circle cx="865" cy="354" r="17" fill="#2fd06b"/><path d="M857 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="1151.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="1151.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="1151.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="1183" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="1190" cy="354" r="17" fill="#2fd06b"/><path d="M1182 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="1476.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="1476.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="1476.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="1508" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="1515" cy="354" r="17" fill="#2fd06b"/><path d="M1507 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="1801.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="1801.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="1801.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="1833" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="1840" cy="354" r="17" fill="#2fd06b"/><path d="M1832 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="2126.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="2126.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="2126.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="2158" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="2165" cy="354" r="17" fill="#2fd06b"/><path d="M2157 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="2451.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="2451.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="2451.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="2483" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="2490" cy="354" r="17" fill="#2fd06b"/><path d="M2482 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="2776.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="2776.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="2776.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="2808" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="2815" cy="354" r="17" fill="#2fd06b"/><path d="M2807 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="3101.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="3101.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="3101.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="3133" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="3140" cy="354" r="17" fill="#2fd06b"/><path d="M3132 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="3426.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="3426.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="3426.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="3458" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="3465" cy="354" r="17" fill="#2fd06b"/><path d="M3457 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="3751.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="3751.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="3751.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="3783" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="3790" cy="354" r="17" fill="#2fd06b"/><path d="M3782 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g></g>
+<g fill="#2a1a94"><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(1 1)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(2 2)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(3 3)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(4 4)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(5 5)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(6 6)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(7 7)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(8 8)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(9 9)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(10 10)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(11 11)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(12 12)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(13 13)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(14 14)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(15 15)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(16 16)"/></g><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" fill="#5b3ff0"/><rect x="88" y="250" width="18" height="26" fill="#ffbc5e"/><rect x="88" y="296" width="18" height="26" fill="#ffbc5e"/><rect x="88" y="342" width="18" height="26" fill="#ffbc5e"/><rect x="324" y="250" width="18" height="26" fill="#ffbc5e"/><rect x="324" y="296" width="18" height="26" fill="#ffbc5e"/><rect x="324" y="342" width="18" height="26" fill="#ffbc5e"/>
+<path d="M528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" fill="#0c0a33"/><g clip-path="url(#h)"><rect x="400" y="384" width="300" height="60" fill="#16d5ff" fill-opacity=".35"/><g class="mv"><rect x="179.0" y="309" width="72" height="72" fill="#16d5ff" fill-opacity=".16" stroke="#16d5ff" stroke-width="5"/><g class="c1"><g fill="#16d5ff"><rect x="210" y="319.0" width="10" height="12" transform="rotate(0 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(45 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(90 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(135 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(180 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(225 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(270 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(315 215 345.0)"/></g><circle cx="215" cy="345.0" r="13" fill="none" stroke="#16d5ff" stroke-width="10"/></g><g class="c2"><g fill="none" stroke="#16d5ff" stroke-width="5"><ellipse cx="215" cy="328.0" rx="21" ry="8"/><path d="M194 328.0v34a21 8 0 0 0 42 0v-34M194 345.0a21 8 0 0 0 42 0"/></g></g><g class="c0"><g fill="none" stroke="#16d5ff" stroke-width="6"><path d="M206 322.0q-10 0-10 11v4q0 8-8 8q8 0 8 8v4q0 11 10 11M224 322.0q10 0 10 11v4q0 8 8 8q-8 0-8 8v4q0 11-10 11"/></g></g></g><g class="mv"><rect x="504.0" y="309" width="72" height="72" fill="#16d5ff" fill-opacity=".16" stroke="#16d5ff" stroke-width="5"/><g class="c0"><g fill="#16d5ff"><rect x="535" y="319.0" width="10" height="12" transform="rotate(0 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(45 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(90 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(135 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(180 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(225 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(270 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(315 540 345.0)"/></g><circle cx="540" cy="345.0" r="13" fill="none" stroke="#16d5ff" stroke-width="10"/></g><g class="c1"><g fill="none" stroke="#16d5ff" stroke-width="5"><ellipse cx="540" cy="328.0" rx="21" ry="8"/><path d="M519 328.0v34a21 8 0 0 0 42 0v-34M519 345.0a21 8 0 0 0 42 0"/></g></g><g class="c2"><g fill="none" stroke="#16d5ff" stroke-width="6"><path d="M531 322.0q-10 0-10 11v4q0 8-8 8q8 0 8 8v4q0 11 10 11M549 322.0q10 0 10 11v4q0 8 8 8q-8 0-8 8v4q0 11-10 11"/></g></g></g><rect class="scan" x="536" y="150" width="8" height="260" fill="#ffffff"/></g>
+<g fill="#2a1a94" fill-rule="evenodd"><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(1 1)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(2 2)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(3 3)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(4 4)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(5 5)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(6 6)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(7 7)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(8 8)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(9 9)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(10 10)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(11 11)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(12 12)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(13 13)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(14 14)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(15 15)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(16 16)"/></g><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" fill="#5b3ff0" fill-rule="evenodd"/><g transform="translate(540 84)"><g transform="translate(34 -8)"><path class="tail" d="M0 0q34 4 40-24" fill="none" stroke="#0c0a33" stroke-width="11" stroke-linecap="round"/></g>
+<path d="M-40 2q-4-34 24-40q30-6 48 14q12 14 8 26z" fill="#0c0a33"/><path d="M-52-34l-2-32 17 12h16l17-12-2 32q-4 18-23 18t-23-18z" fill="#0c0a33"/>
+<g class="eye" style="transform-origin:-29px -36px"><circle cx="-38" cy="-36" r="4.5" fill="#ffbc5e"/><circle cx="-20" cy="-36" r="4.5" fill="#ffbc5e"/></g></g>
+<g class="press"><rect x="857" y="232" width="16" height="30" fill="#0c0a33"/><rect x="833" y="256" width="64" height="16" fill="#0c0a33"/><rect x="841" y="272" width="48" height="8" fill="#2fd06b"/></g><g fill="#2a1a94"><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(1 1)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(2 2)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(3 3)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(4 4)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(5 5)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(6 6)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(7 7)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(8 8)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(9 9)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(10 10)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(11 11)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(12 12)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(13 13)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(14 14)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(15 15)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(16 16)"/></g><path d="M712 84H922V152H786V192H908V246H786V470H712Z" fill="#5b3ff0"/><g fill="#2a1a94"><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(1 1)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(2 2)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(3 3)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(4 4)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(5 5)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(6 6)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(7 7)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(8 8)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(9 9)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(10 10)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(11 11)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(12 12)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(13 13)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(14 14)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(15 15)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(16 16)"/></g><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" fill="#5b3ff0"/>
+<circle cx="1000" cy="84" r="24" fill="#0c0a33"/><circle cx="1172" cy="84" r="24" fill="#0c0a33"/><circle class="busy" cx="1000" cy="84" r="15" fill="#ffbc5e"/><circle class="ok" cx="1172" cy="84" r="15" fill="#2fd06b"/></svg>
+</header>
 
-  <!-- ======================= HERO ======================= -->
-  <header id="home" data-screen-label="Hero" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 140px 40px 0; max-width: 100%; box-sizing: border-box;">
-
-    <!-- blueprint grid -->
-    <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(141,160,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(141,160,255,0.05) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 75%); pointer-events: none;"></div>
-    <!-- neon orbs (parallax) -->
-    <div data-parallax="0.18" style="position: absolute; top: 12%; left: 8%; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(22,213,255,0.14) 0%, transparent 65%); filter: blur(10px); pointer-events: none;"></div>
-    <div data-parallax="0.3" style="position: absolute; top: 28%; right: 4%; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(125,92,240,0.16) 0%, transparent 65%); filter: blur(10px); pointer-events: none;"></div>
-    <!-- 3D kinetic sculpture (hero only) -->
-    <div data-hero-3d="true" style="position: absolute; top: 5%; right: -5%; width: min(48vw, 680px); height: min(74vh, 680px); pointer-events: none; z-index: 1;"></div>
-
-    <div style="position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; width: 100%;">
-      <div style="display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 1000px; border: 1px solid rgba(22,213,255,0.3); background: rgba(22,213,255,0.06); margin-bottom: 32px;">
-        <span style="width: 7px; height: 7px; border-radius: 50%; background: #2fd06b; box-shadow: 0 0 10px rgba(47,208,107,0.9); animation: blink 2s ease-in-out infinite;"></span>
-        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #9fb4c4;">PRODUCTION LINE — ONLINE · HO CHI MINH CITY</span>
-      </div>
-
-      <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 9vw, 124px); line-height: 0.98; letter-spacing: -0.03em; margin: 0 0 28px; color: #F2F6FC;">
-        Mofy builds the<br>
-        <span style="background: linear-gradient(100deg, #16d5ff 10%, #7d5cf0 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">machines behind</span><br>
-        the machines.
-      </h1>
-
-      <p style="max-width: 560px; font-size: 17px; line-height: 1.7; color: #8e9ba8; margin: 0 0 40px; text-wrap: pretty;">
-        Senior backend engineer — {{ yearsExperience }} years designing, assembling and shipping scalable Golang systems, AI workflows and automation modules. Each unit below rolled off this line.
-      </p>
-
-      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-        <a href="#modules" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 10px; background: linear-gradient(135deg, #16d5ff 0%, #01a2ef 100%); color: #04121a; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 0 32px rgba(22,213,255,0.35);" style-hover="box-shadow: 0 0 48px rgba(22,213,255,0.55); transform: translateY(-2px);">
-          Enter the line
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
-        </a>
-        <a href="./pages/mission.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.03); color: #E8EDF5; font-size: 15px; font-weight: 600; text-decoration: none;" style-hover="border-color: rgba(125,92,240,0.6); box-shadow: 0 0 28px rgba(125,92,240,0.25);">Agent Console</a>
-      </div>
-
-      <!-- telemetry strip -->
-      <div style="display: flex; gap: 56px; margin-top: 72px; flex-wrap: wrap;">
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #16d5ff;">{{ yearsExperience }}</span>
-          <span style="font-size: 12px; letter-spacing: 0.14em; color: #6c7d8e;">YEARS RUNTIME</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #7d5cf0;">10+</span>
-          <span style="font-size: 12px; letter-spacing: 0.14em; color: #6c7d8e;">UNITS SHIPPED</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #E8EDF5;">05+</span>
-          <span style="font-size: 12px; letter-spacing: 0.14em; color: #6c7d8e;">FACTORIES SERVED</span>
-        </div>
-      </div>
+<main id="main">
+<section class="lead">
+  <div class="wrap">
+    <h1>I take business problems from PRD to release.</h1>
+    <div>
+      <p>I am Mofy, a business builder in Ho Chi Minh City. AI agents do the building. I write the brief, hold the gates and sign off the release.</p>
+      <div class="go"><a class="btn" href="#process">Try it with your problem</a><a href="#work">See finished work</a></div>
     </div>
+  </div>
+</section>
 
-    <!-- conveyor marquee at hero base -->
-    <div style="position: relative; margin-top: 90px; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 18px 0; overflow: hidden; background: rgba(255,255,255,0.015);">
-      <div style="display: flex; width: max-content; gap: 0; animation: marquee 30s linear infinite;">
-        <div style="display: flex; gap: 48px; padding-right: 48px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4c6075; white-space: nowrap;">
-          <span>GOLANG</span><span style="color: #16d5ff;">◆</span><span>MICROSERVICES</span><span style="color: #7d5cf0;">◆</span><span>KUBERNETES</span><span style="color: #16d5ff;">◆</span><span>AI WORKFLOWS</span><span style="color: #7d5cf0;">◆</span><span>gRPC</span><span style="color: #16d5ff;">◆</span><span>DOCKER</span><span style="color: #7d5cf0;">◆</span><span>AUTOMATION</span><span style="color: #16d5ff;">◆</span><span>POSTGRESQL</span><span style="color: #7d5cf0;">◆</span>
-        </div>
-        <div style="display: flex; gap: 48px; padding-right: 48px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4c6075; white-space: nowrap;">
-          <span>GOLANG</span><span style="color: #16d5ff;">◆</span><span>MICROSERVICES</span><span style="color: #7d5cf0;">◆</span><span>KUBERNETES</span><span style="color: #16d5ff;">◆</span><span>AI WORKFLOWS</span><span style="color: #7d5cf0;">◆</span><span>gRPC</span><span style="color: #16d5ff;">◆</span><span>DOCKER</span><span style="color: #7d5cf0;">◆</span><span>AUTOMATION</span><span style="color: #16d5ff;">◆</span><span>POSTGRESQL</span><span style="color: #7d5cf0;">◆</span>
-        </div>
-      </div>
+<section class="try" id="process">
+  <div class="wrap">
+    <h2>Put a problem on the line</h2>
+    <p class="intro">Pick the one closest to yours, or describe it, and follow it through the six steps I use.</p>
+    <form id="form">
+      <fieldset class="picks"><legend class="vh">What kind of problem is it?</legend><label class="pick"><input type="radio" name="case" value="process"><span><b>A slow manual process</b><small>Something is copied, checked or chased by hand</small></span></label><label class="pick"><input type="radio" name="case" value="idea" checked><span><b>A product idea</b><small>You want it real, and small enough to test</small></span></label><label class="pick"><input type="radio" name="case" value="system"><span><b>An ageing system</b><small>It works, but every change is slow or risky</small></span></label></fieldset>
+      <div class="own"><label><span class="vh">Describe your problem in one sentence</span><input id="mine" type="text" maxlength="200" autocomplete="off" placeholder="In one sentence: what is slow, missing or breaking?"></label><button class="btn" type="submit">Send it down the line</button></div>
+    </form>
+    <div class="run" id="run">
+      <ol class="stations"><li class="station" data-i="0"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><g transform="rotate(-4)"><rect x="-42" y="-86" width="84" height="80" fill="#ff9ed2"/><rect x="-42" y="-86" width="84" height="14" fill="#e0609f"/><path fill="#0c0a33" d="M-3.3 -36.9V-38.2Q-3.3 -41.1 -2.1 -42.9Q-1 -44.8 1.6 -46L2.5 -46.5Q5 -47.6 6.4 -49Q7.7 -50.3 7.7 -52.6Q7.7 -54.2 6.9 -55.3Q6.1 -56.5 4.7 -57.1Q3.2 -57.7 1.2 -57.7Q-0.8 -57.7 -2.4 -57Q-4 -56.4 -4.9 -55Q-5.8 -53.7 -5.8 -51.7V-50.4H-13.1V-51.6Q-13.1 -55.4 -11.2 -58.2Q-9.3 -61 -6 -62.5Q-2.8 -64 1.2 -64Q5.2 -64 8.3 -62.5Q11.4 -61.1 13.2 -58.5Q15 -55.9 15 -52.6Q15 -49.2 13.8 -47Q12.6 -44.9 10.7 -43.6Q8.8 -42.3 6.8 -41.3L5.9 -40.9Q4.9 -40.4 4.5 -39.8Q4.1 -39.1 4.1 -37.9V-36.9ZM0.6 -23.2Q-1.6 -23.2 -3.2 -24.7Q-4.7 -26.2 -4.7 -28.5Q-4.7 -30.9 -3.2 -32.4Q-1.6 -33.9 0.6 -33.9Q2.9 -33.9 4.4 -32.4Q5.9 -30.9 5.9 -28.5Q5.9 -26.2 4.4 -24.7Q2.9 -23.2 0.6 -23.2Z"/></g></svg></div><h3>Problem</h3><p>Who wants it, what they use today, and which result would stop the project.</p></li><li class="station" data-i="1"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-40" y="-96" width="80" height="96" fill="#ffffff"/><rect x="-28" y="-84" width="38" height="9" fill="#0c0a33"/><rect x="-28" y="-65" width="11" height="11" fill="#2fd06b"/><rect x="-11" y="-63" width="38" height="7" fill="#b9b3e6"/><rect x="-28" y="-47" width="11" height="11" fill="#2fd06b"/><rect x="-11" y="-45" width="30" height="7" fill="#b9b3e6"/><rect x="-28" y="-29" width="11" height="11" fill="#ff9ed2"/><rect x="-11" y="-27" width="36" height="7" fill="#b9b3e6"/></svg><svg class="paw" viewBox="-32 -32 64 64" aria-hidden="true"><g transform="translate(0 0) rotate(-14) scale(1)"><circle r="29" fill="#2fd06b"/><g fill="#0c0a33"><path d="M0-3c8 0 14 7 14 12 0 7-8 6-14 6s-14 1-14-6c0-5 6-12 14-12z"/><ellipse cx="-14" cy="-6" rx="4.6" ry="6"/><ellipse cx="-5" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="6" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="15" cy="-6" rx="4.6" ry="6"/></g></g></svg></div><h3>PRD</h3><p>What the first version does, what waits, and what each user costs to serve.</p></li><li class="station" data-i="2"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><g transform="translate(-62 0)"><rect x="-2" y="-84" width="4" height="12" fill="#0c0a33"/><circle cy="-86" r="5" fill="#ffbc5e"/><rect x="-21" y="-74" width="42" height="32" fill="#16d5ff"/><circle cx="-8" cy="-59" r="4.5" fill="#0c0a33"/><circle cx="8" cy="-59" r="4.5" fill="#0c0a33"/><rect x="-16" y="-38" width="32" height="30" fill="#16d5ff"/><rect x="-20" y="-8" width="14" height="8" fill="#0c0a33"/><rect x="6" y="-8" width="14" height="8" fill="#0c0a33"/><path d="M16-30L34-24" stroke="#16d5ff" stroke-width="8"/></g><rect x="-26" y="-46" width="46" height="46" fill="#ffbc5e"/><rect x="-26" y="-46" width="46" height="8" fill="#e08a1e"/><rect x="-26" y="-7" width="46" height="7" fill="#e08a1e"/><rect x="-8.0" y="-46" width="10" height="17" fill="#ffffff"/><g class="hoist"><g transform="translate(0 -46)"><rect x="-20" y="-34" width="34" height="34" fill="#ffbc5e"/><rect x="-20" y="-34" width="34" height="6" fill="#e08a1e"/><rect x="-20" y="-7" width="34" height="7" fill="#e08a1e"/><rect x="-8.0" y="-34" width="10" height="12" fill="#ffffff"/></g></g><g transform="translate(58 0)"><rect x="-2" y="-84" width="4" height="12" fill="#0c0a33"/><circle cy="-86" r="5" fill="#ffbc5e"/><rect x="-21" y="-74" width="42" height="32" fill="#2fd06b"/><circle cx="-8" cy="-59" r="4.5" fill="#0c0a33"/><circle cx="8" cy="-59" r="4.5" fill="#0c0a33"/><rect x="-16" y="-38" width="32" height="30" fill="#2fd06b"/><rect x="-20" y="-8" width="14" height="8" fill="#0c0a33"/><rect x="6" y="-8" width="14" height="8" fill="#0c0a33"/><path d="M-16-30L-36-24" stroke="#2fd06b" stroke-width="8"/></g></svg></div><h3>Build</h3><p>Agents work phase by phase, so there is something to try early.</p></li><li class="station" data-i="3"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><path d="M-52 0V-96H52V0H36V-80H-36V0z" fill="#0c0a33"/><rect x="-36" y="-80" width="72" height="80" fill="#16d5ff" fill-opacity=".35"/><rect x="-25" y="-50" width="50" height="50" fill="#ffbc5e"/><rect x="-25" y="-50" width="50" height="8" fill="#e08a1e"/><rect x="-25" y="-7" width="50" height="7" fill="#e08a1e"/><rect x="-5.0" y="-50" width="10" height="18" fill="#ffffff"/><circle cx="0.0" cy="-19" r="14" fill="#2fd06b"/><path d="M-7.0 -19l5 5 9-10" fill="none" stroke="#0c0a33" stroke-width="4.5"/><rect class="scan" x="-36" y="-44" width="72" height="5" fill="#ffffff"/></svg></div><h3>Check</h3><p>Automated tests, bots that use it like a person, and a second agent that judges.</p></li><li class="station" data-i="4"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-30" y="-98" width="60" height="98" rx="9" fill="#0c0a33"/><rect x="-23" y="-88" width="46" height="74" fill="#16d5ff"/><g transform="translate(0 -38)"><rect x="-15" y="-30" width="30" height="30" fill="#ffbc5e"/><rect x="-15" y="-30" width="30" height="5" fill="#e08a1e"/><rect x="-15" y="-7" width="30" height="7" fill="#e08a1e"/><rect x="-5.0" y="-30" width="10" height="11" fill="#ffffff"/></g><rect x="-17" y="-29" width="34" height="7" fill="#ffffff"/><rect class="bar" x="-17" y="-29" width="34" height="7" fill="#2fd06b"/></svg></div><h3>Deploy</h3><p>A real build on a real phone, then a closed test.</p></li><li class="station" data-i="5"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-52" y="-78" width="104" height="78" fill="#ffbc5e"/><rect x="-40" y="-48" width="46" height="34" fill="#16d5ff"/><rect x="16" y="-50" width="26" height="50" fill="#0c0a33"/><circle cx="36" cy="-24" r="3" fill="#ffbc5e"/><g transform="translate(-17 -14)"><rect x="-13" y="-26" width="26" height="26" fill="#ffbc5e"/><rect x="-13" y="-26" width="26" height="4" fill="#e08a1e"/><rect x="-13" y="-7" width="26" height="7" fill="#e08a1e"/><rect x="-5.0" y="-26" width="10" height="9" fill="#ffffff"/></g><path d="M-58.0-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/><path d="M-34.8-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ffffff"/><path d="M-11.6-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/><path d="M11.6-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ffffff"/><path d="M34.8-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/></svg><svg class="paw" viewBox="-32 -32 64 64" aria-hidden="true"><g transform="translate(0 0) rotate(-14) scale(1)"><circle r="29" fill="#2fd06b"/><g fill="#0c0a33"><path d="M0-3c8 0 14 7 14 12 0 7-8 6-14 6s-14 1-14-6c0-5 6-12 14-12z"/><ellipse cx="-14" cy="-6" rx="4.6" ry="6"/><ellipse cx="-5" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="6" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="15" cy="-6" rx="4.6" ry="6"/></g></g></svg></div><h3>Release</h3><p>Store page, privacy, pricing and rollout are checked off before it goes live.</p></li></ol>
+      <div class="runner" id="runner"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div>
     </div>
-  </header>
+    <div class="after"><p>The paw print is my approval. Nothing passes the PRD or the release without it.</p><a class="btn" id="send" href="mailto:tamthanh770@gmail.com">Email me this problem</a></div>
+  </div>
+</section>
 
-  <!-- ======================= MODULES / CONVEYOR ======================= -->
-  <section id="modules" data-screen-label="Modules conveyor" style="position: relative; padding: 140px 40px 80px; max-width: 1140px; margin: 0 auto;">
+<section id="work">
+  <div class="kanban">
+    <div class="wrap workhead"><h2>What came off the line</h2></div>
+    <article class="job"><div class="wrap">
+      <div class="pic"><img src="./assets/work/agentic-kanban.webp" width="1840" height="920" loading="lazy" alt="The agentic-kanban board: tasks in self-check, one rejected by the judge, and two waiting for a person."></div>
+      <div><h3>agentic-kanban</h3><dl>
+        <div><dt>Problem</dt><dd>AI agents can do the work, but they should not be the ones who approve it.</dd></div>
+        <div><dt>What holds it</dt><dd>One agent builds, another checks, a third judges, and a person signs off. The server refuses any shortcut.</dd></div>
+        <div><dt>Where it is now</dt><dd>Public on GitHub. It runs on your own machine, with TypeScript, SQLite and MCP.</dd></div></dl>
+        <a class="link" href="https://github.com/codehand/agentic-kanban">Read the code</a></div>
+    </div></article>
+  </div>
+  <article class="job tank flip"><div class="wrap">
+    <div class="pic"><img src="./assets/work/tread-and-mortar-cut.webp" width="1700" height="860" loading="lazy" alt="A blue tank with a red dozer blade, beside two Tread and Mortar screens: the campaign map and a battle against two bosses."></div>
+    <div><h3>Tread & Mortar</h3><dl>
+      <div><dt>Problem</dt><dd>Bring a classic top-down tank battle to Android in 3D. The brief asked for 18 stages and 3 bosses.</dd></div>
+      <div><dt>What holds it</dt><dd>163 automated tests, and bots that play every stage to prove it can be won.</dd></div>
+      <div><dt>Where it is now</dt><dd>21 stages and 6 bosses, in closed testing on Google Play six days after the brief.</dd></div></dl></div>
+  </div></article>
+  <article class="job orchid"><div class="wrap">
+    <div class="pic"><img src="./assets/work/dendrobium-cut.webp" width="1700" height="860" loading="lazy" alt="A potted Dendrobium orchid in bloom, beside two app screens: a garden of plants and a gene book."></div>
+    <div><h3>Dendrobium</h3><dl>
+      <div><dt>Problem</dt><dd>Growing and crossbreeding orchids, offline, on iPhone, Mac and Android, with plants that live by the real calendar.</dd></div>
+      <div><dt>What holds it</dt><dd>The genetics run in Python, Swift and Kotlin. If the three differ by one byte, the build fails.</dd></div>
+      <div><dt>Where it is now</dt><dd>In development, in Vietnamese, English, Traditional Chinese and Thai.</dd></div></dl></div>
+  </div></article>
+  <div class="older"><div class="wrap"><h3>Shipped earlier</h3><ul>
+    <li><b>TKG Marketplace</b>A cross-region marketplace for collectible shoes, clothing and jewelry, on web, iOS and Android.</li>
+    <li><b>Daily Pharmacie</b>Pharmacy commerce that grows from one shop to a B2B trading platform with tiered pricing.</li>
+    <li><b><a href="https://github.com/codehand/gapi">gapi</a></b>A desktop API client that keeps saved requests and credentials encrypted.</li>
+  </ul></div></div>
+</section>
 
-    <div data-reveal="up" style="transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); margin-bottom: 90px;">
-      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #16d5ff; margin-bottom: 16px;">✦ CHECKPOINT 01 — ASSEMBLY</div>
-      <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 18px; color: #F2F6FC;">Modules on the line</h2>
-      <p style="max-width: 520px; font-size: 16px; line-height: 1.7; color: #8e9ba8; margin: 0; text-wrap: pretty;">Production units sourced live from <a href="https://github.com/codehand" target="_blank" style="color: #16d5ff; text-decoration: none; border-bottom: 1px solid rgba(22,213,255,0.4);">github.com/codehand</a>. Scroll to advance the belt.</p>
-    </div>
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <div class="say"><h2>Seven floors of shipping software</h2><p>Before AI agents, I did this by hand and with teams, since 2014. Pick a floor to see what happened there.</p></div>
+    <div class="tower"><div class="shaft"><div class="lift" id="lift"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div></div><ol id="floors" reversed><li class="floor"><button type="button" aria-expanded="false" aria-controls="f6"><span class="who"><b>Buymed</b><span>Senior software engineer<i>2024 to 2025</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-66" y="-54" width="58" height="54" fill="#ffbc5e"/><rect x="-66" y="-54" width="58" height="7" fill="#e08a1e"/><rect x="-41.0" y="-54" width="8" height="16" fill="#ffffff"/><path d="M-42-29h10v8h8v9h-8v8h-10v-8h-8v-9h8z" fill="#2fd06b"/><rect x="2" y="-38" width="44" height="38" fill="#ffbc5e"/><rect x="2" y="-38" width="44" height="7" fill="#e08a1e"/><rect x="20.0" y="-38" width="8" height="16" fill="#ffffff"/><g transform="translate(24 -48) rotate(-8)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#16d5ff"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g></svg></button><div class="more" id="f6"><p>Back for a second stint with the pharmacy marketplace behind thuocsi.vn.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f5"><span class="who"><b>Sky Mavis</b><span>Senior backend engineer<i>2023 to 2024</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><path d="M-36-54H36c22 0 30 26 32 42 1 14-16 16-24 5L34-18H-34L-44-7c-8 11-25 9-24-5 2-16 10-42 32-42z" fill="#ffffff"/><path d="M-39-46h9v8h8v9h-8v8h-9v-8h-8v-9h8z" fill="#0c0a33"/><circle cx="27" cy="-29" r="6" fill="#ff9ed2"/><circle cx="41" cy="-41" r="6" fill="#2fd06b"/></svg></button><div class="more" id="f5"><p>Worked on the platform behind Mavis Hub, used for more than 300 games and by 5,000 active users.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f4"><span class="who"><b>Buymed</b><span>Senior software engineer<i>2020 to 2023</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-54" y="-50" width="50" height="50" rx="7" fill="#ffbc5e"/><rect x="-58" y="-66" width="58" height="17" rx="3" fill="#ffffff"/><rect x="-54" y="-35" width="50" height="23" fill="#ffffff"/><path d="M-32-32h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#2fd06b"/><g transform="translate(26 -10) rotate(0)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#ff9ed2"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g><g transform="translate(52 -28) rotate(-32)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#16d5ff"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g><g transform="translate(20 -34) rotate(18)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#2fd06b"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g></svg></button><div class="more" id="f4"><p>Helped move the company from its ERP to in-house Go services, and took the system to Cambodia and Thailand.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f3"><span class="who"><b>Techub IO</b><span>Senior software engineer<i>2019 to 2020</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-50" y="-66" width="100" height="18" fill="#ffffff"/><rect x="-42" y="-60" width="46" height="6" fill="#2a1a94"/><circle class="led" style="animation-delay:-0s" cx="24" cy="-57" r="4.5" fill="#2fd06b"/><circle class="led" style="animation-delay:-0.4s" cx="38" cy="-57" r="4.5" fill="#e08a1e"/><rect x="-50" y="-44" width="100" height="18" fill="#ffffff"/><rect x="-42" y="-38" width="46" height="6" fill="#2a1a94"/><circle class="led" style="animation-delay:-0.3s" cx="24" cy="-35" r="4.5" fill="#2fd06b"/><circle class="led" style="animation-delay:-0.7s" cx="38" cy="-35" r="4.5" fill="#e08a1e"/><rect x="-50" y="-22" width="100" height="18" fill="#ffffff"/><rect x="-42" y="-16" width="46" height="6" fill="#2a1a94"/><circle class="led" style="animation-delay:-0.7s" cx="24" cy="-13" r="4.5" fill="#2fd06b"/><circle class="led" style="animation-delay:-1.1s" cx="38" cy="-13" r="4.5" fill="#e08a1e"/></svg></button><div class="more" id="f3"><p>Led a backend team of four and rebuilt a travel product for the Singapore market as Go microservices.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f2"><span class="who"><b>Giao Hang Nhanh</b><span>Senior software engineer<i>2017 to 2019</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-78" y="-62" width="96" height="50" fill="#ffffff"/><path d="M22-48H50L70-28V-12H22z" fill="#16d5ff"/><path d="M30-41H47L58-28H30z" fill="#0c0a33"/><rect x="-78" y="-14" width="148" height="6" fill="#e08a1e"/><circle cx="-50" cy="-12" r="9.5" fill="#0c0a33" stroke="#ffbc5e" stroke-width="5"/><circle cx="44" cy="-12" r="9.5" fill="#0c0a33" stroke="#ffbc5e" stroke-width="5"/><rect x="-66" y="-50" width="34" height="30" fill="#ffbc5e"/><rect x="-66" y="-50" width="34" height="7" fill="#e08a1e"/><rect x="-53.0" y="-50" width="8" height="16" fill="#ffffff"/><rect x="-26" y="-42" width="28" height="22" fill="#ffbc5e"/><rect x="-26" y="-42" width="28" height="7" fill="#e08a1e"/><rect x="-16.0" y="-42" width="8" height="16" fill="#ffffff"/></svg></button><div class="more" id="f2"><p>Built services for a delivery network handling 300,000 to 400,000 orders a day. Employee of the year in 2017 and 2018.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f1"><span class="who"><b>Trycz</b><span>Ruby on Rails developer<i>2016 to 2017</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-74" y="-7" width="148" height="7" fill="#16d5ff"/><rect x="-62" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="-34" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="-4" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="26" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="56" y="-13" width="7" height="13" fill="#16d5ff"/><path d="M-24-66H24L42-46 0-13-42-46z" fill="#ff9ed2"/><path d="M-42-46H42L0-13z" fill="#e0609f"/><path d="M-14-46H14L0-13z" fill="#ff9ed2"/></svg></button><div class="more" id="f1"><p>Recruiting and HR tools that matched candidates with companies in Japan.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f0"><span class="who"><b>Meme Media</b><span>Java web developer<i>2014 to 2016</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><path d="M-32-44H20V-14a14 14 0 0 1-14 14H-18a14 14 0 0 1-14-14z" fill="#ffffff"/><path d="M20-36h8a12 12 0 0 1 0 24h-8" fill="none" stroke="#ffffff" stroke-width="7"/><rect x="-32" y="-44" width="52" height="9" fill="#e08a1e"/><g class="steam" fill="none" stroke="#16d5ff" stroke-width="5" stroke-linecap="round"><path d="M-18-52q-7-7 0-14M-4-52q-7-7 0-14M10-52q-7-7 0-14"/></g></svg></button><div class="more" id="f0"><p>Live video and ads for up to 35,000 people watching at once.</p></div></li></ol></div>
+  </div>
+  <div class="ground"></div>
+</section>
 
-    <!-- vertical production spine -->
-    <div style="position: absolute; left: 60px; top: 320px; bottom: 40px; width: 1px; background: linear-gradient(180deg, rgba(22,213,255,0.5), rgba(125,92,240,0.4) 60%, transparent); pointer-events: none;"></div>
+<section class="end" id="contact">
+  <div class="wrap top"><h2>Have a process to fix or a product to start?</h2>
+    <a class="mail" href="mailto:tamthanh770@gmail.com">tamthanh770@gmail.com</a>
+    <div class="sit"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>Mofy, Ho Chi Minh City</span><a href="https://github.com/codehand">GitHub</a><a href="https://www.linkedin.com/in/mofy-nguyen">LinkedIn</a><a href="./pages/mission.html">Agent console</a></div></footer>
 
-    <div style="display: flex; flex-direction: column; gap: 110px;">
-
-      <!-- ============ MODULE 05 — in production ============ -->
-      <article data-reveal="right" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); position: relative; padding-left: 64px;">
-        <div style="position: absolute; left: 12px; top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
-          <span style="width: 9px; height: 9px; border-radius: 50%; background: #ffbc5e; box-shadow: 0 0 14px rgba(255,188,94,0.9); animation: blink 1.6s ease-in-out infinite;"></span>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #4c6075; writing-mode: vertical-rl;">ST-05</span>
-        </div>
-        <div style="border-radius: 18px; padding: 1px; background: linear-gradient(200deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 30%, rgba(255,188,94,0.22) 65%, rgba(125,92,240,0.3) 100%);">
-          <div style="border-radius: 17px; background: rgba(12,16,24,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 36px 40px; border-style: none;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #6c7d8e;">MOD-005 · MCP SERVER</span>
-              <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 1000px; background: rgba(255,188,94,0.08); border: 1px solid rgba(255,188,94,0.35); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #ffbc5e;">◌ IN PRODUCTION</span>
-            </div>
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 14px; color: #F2F6FC;">codehand / agentic-kanban</h3>
-            <p style="font-size: 15px; line-height: 1.7; color: #8e9ba8; margin: 0 0 24px; max-width: 640px; text-wrap: pretty;">A self-hosted Task Hub for AI agent workflows with MCP endpoint, role-based access control and a no-self-certification state machine. Single binary, SQLite-backed, with live web UI.</p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">GOLANG</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(125,92,240,0.4); color: #a78bfa; background: rgba(125,92,240,0.07);">MCP</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(125,92,240,0.4); color: #a78bfa; background: rgba(125,92,240,0.07);">AI WORKFLOWS</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #8e9ba8; background: rgba(255,255,255,0.03);">SQLITE</span>
-            </div>
-            <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
-              <a href="https://github.com/codehand/agentic-kanban" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #16d5ff; text-decoration: none;" style-hover="text-shadow: 0 0 16px rgba(22,213,255,0.8);">↳ github.com/codehand/agentic-kanban</a>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top: 0; height: 16px; border-radius: 0 0 10px 10px; border: 1px solid rgba(255,255,255,0.09); border-top: none; background-image: repeating-linear-gradient(90deg, rgba(255,188,94,0.14) 0px, rgba(255,188,94,0.14) 22px, rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 56px); animation: beltMoveRev 1.4s linear infinite;"></div>
-        <div style="display: flex; justify-content: space-between; padding: 0 36px; margin-top: -3px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-        </div>
-      </article>
-
-      <!-- ============ MODULE 04 — in progress ============ -->
-      <article data-reveal="left" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); position: relative; padding-left: 64px;">
-        <div style="position: absolute; left: 12px; top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
-          <span style="width: 9px; height: 9px; border-radius: 50%; background: #ffbc5e; box-shadow: 0 0 14px rgba(255,188,94,0.9); animation: blink 1.6s ease-in-out infinite;"></span>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #4c6075; writing-mode: vertical-rl;">ST-04</span>
-        </div>
-        <div style="border-radius: 18px; padding: 1px; background: linear-gradient(200deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 30%, rgba(255,188,94,0.22) 65%, rgba(125,92,240,0.3) 100%);">
-          <div style="border-radius: 17px; background: rgba(12,16,24,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 36px 40px; border-style: none;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #6c7d8e;">MOD-004 · OPEN SOURCE</span>
-              <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 1000px; background: rgba(255,188,94,0.08); border: 1px solid rgba(255,188,94,0.35); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #ffbc5e;">◌ IN PRODUCTION</span>
-            </div>
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 14px; color: #F2F6FC;">codehand / open modules</h3>
-            <p style="font-size: 15px; line-height: 1.7; color: #8e9ba8; margin: 0 0 24px; max-width: 640px; text-wrap: pretty;">Ongoing public experiments — Go services, automation tooling and AI workflow components, assembled in the open on GitHub.</p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">GOLANG</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(125,92,240,0.4); color: #a78bfa; background: rgba(125,92,240,0.07);">AI WORKFLOWS</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #8e9ba8; background: rgba(255,255,255,0.03);">AUTOMATION</span>
-            </div>
-            <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
-              <a href="https://github.com/codehand/codehand" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #16d5ff; text-decoration: none;" style-hover="text-shadow: 0 0 16px rgba(22,213,255,0.8);">↳ github.com/codehand</a>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top: 0; height: 16px; border-radius: 0 0 10px 10px; border: 1px solid rgba(255,255,255,0.09); border-top: none; background-image: repeating-linear-gradient(90deg, rgba(255,188,94,0.14) 0px, rgba(255,188,94,0.14) 22px, rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 56px); animation: beltMoveRev 1.4s linear infinite;"></div>
-        <div style="display: flex; justify-content: space-between; padding: 0 36px; margin-top: -3px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(255,188,94,0.5);"></span>
-        </div>
-      </article>
-
-      <!-- ============ MODULE 03 ============ -->
-      <article data-reveal="right" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); position: relative; padding-left: 64px;">
-        <div style="position: absolute; left: 12px; top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
-          <span style="width: 9px; height: 9px; border-radius: 50%; background: #16d5ff; box-shadow: 0 0 14px rgba(22,213,255,0.9);"></span>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #4c6075; writing-mode: vertical-rl;">ST-03</span>
-        </div>
-        <div style="border-radius: 18px; padding: 1px; background: linear-gradient(160deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.06) 30%, rgba(22,213,255,0.25) 65%, rgba(125,92,240,0.38) 100%);">
-          <div style="border-radius: 17px; background: rgba(12,16,24,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 36px 40px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #6c7d8e;">MOD-003 · GLOBAL MARKETPLACE</span>
-              <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 1000px; background: rgba(47,208,107,0.1); border: 1px solid rgba(47,208,107,0.35); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #2fd06b;">● ASSEMBLED</span>
-            </div>
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 14px; color: #F2F6FC;">TKG Marketplace</h3>
-            <p style="font-size: 15px; line-height: 1.7; color: #8e9ba8; margin: 0 0 24px; max-width: 640px; text-wrap: pretty;">A cross-region marketplace for collectible footwear, clothing and jewelry sourced from US, UK, CN and SG brands — gRPC microservices on Kubernetes, Zinc-powered search, with web, iOS and Android frontends.</p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">GOLANG</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">gRPC</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(125,92,240,0.4); color: #a78bfa; background: rgba(125,92,240,0.07);">KUBERNETES</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #8e9ba8; background: rgba(255,255,255,0.03);">ZINC SEARCH</span>
-            </div>
-            <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
-              <a href="https://github.com/codehand" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #16d5ff; text-decoration: none;" style-hover="text-shadow: 0 0 16px rgba(22,213,255,0.8);">↳ Repository</a>
-              <a href="http://tkg.next1million.com" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #8e9ba8; text-decoration: none;" style-hover="color: #E8EDF5;">⌁ Live — tkg.next1million.com</a>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top: 0; height: 16px; border-radius: 0 0 10px 10px; border: 1px solid rgba(255,255,255,0.09); border-top: none; background-image: repeating-linear-gradient(90deg, rgba(22,213,255,0.16) 0px, rgba(22,213,255,0.16) 22px, rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 56px); animation: beltMove 1.4s linear infinite;"></div>
-        <div style="display: flex; justify-content: space-between; padding: 0 36px; margin-top: -3px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-        </div>
-      </article>
-
-      <!-- ============ MODULE 02 ============ -->
-      <article data-reveal="left" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); position: relative; padding-left: 64px;">
-        <div style="position: absolute; left: 12px; top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
-          <span style="width: 9px; height: 9px; border-radius: 50%; background: #7d5cf0; box-shadow: 0 0 14px rgba(125,92,240,0.9);"></span>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #4c6075; writing-mode: vertical-rl;">ST-02</span>
-        </div>
-        <div style="border-radius: 18px; padding: 1px; background: linear-gradient(200deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.06) 30%, rgba(125,92,240,0.38) 65%, rgba(22,213,255,0.25) 100%);">
-          <div style="border-radius: 17px; background: rgba(12,16,24,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 36px 40px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #6c7d8e;">MOD-002 · COMMERCE PLATFORM</span>
-              <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 1000px; background: rgba(47,208,107,0.1); border: 1px solid rgba(47,208,107,0.35); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #2fd06b;">● ASSEMBLED</span>
-            </div>
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 14px; color: #F2F6FC;">Daily Pharmacie</h3>
-            <p style="font-size: 15px; line-height: 1.7; color: #8e9ba8; margin: 0 0 24px; max-width: 640px; text-wrap: pretty;">Pharmaceutical commerce that scales from a single B2C shop to a full B2B trading platform — automated multi-tier discount pricing, remote healthcare booking, a dynamic API gateway and traffic-elastic microservices.</p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">GOLANG</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">MICROSERVICES</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(125,92,240,0.4); color: #a78bfa; background: rgba(125,92,240,0.07);">NEXT.JS</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #8e9ba8; background: rgba(255,255,255,0.03);">POSTGRESQL</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #8e9ba8; background: rgba(255,255,255,0.03);">DOCKER</span>
-            </div>
-            <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
-              <a href="https://github.com/codehand" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #16d5ff; text-decoration: none;" style-hover="text-shadow: 0 0 16px rgba(22,213,255,0.8);">↳ Repository</a>
-              <a href="http://dailypharmacie.tech/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #8e9ba8; text-decoration: none;" style-hover="color: #E8EDF5;">⌁ Live — dailypharmacie.tech</a>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top: 0; height: 16px; border-radius: 0 0 10px 10px; border: 1px solid rgba(255,255,255,0.09); border-top: none; background-image: repeating-linear-gradient(90deg, rgba(125,92,240,0.18) 0px, rgba(125,92,240,0.18) 22px, rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 56px); animation: beltMoveRev 1.4s linear infinite;"></div>
-        <div style="display: flex; justify-content: space-between; padding: 0 36px; margin-top: -3px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(125,92,240,0.6);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(125,92,240,0.6);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(125,92,240,0.6);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite reverse; border-top-color: rgba(125,92,240,0.6);"></span>
-        </div>
-      </article>
-
-      <!-- ============ MODULE 01 ============ -->
-      <article data-reveal="right" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); position: relative; padding-left: 64px;">
-        <div style="position: absolute; left: 12px; top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
-          <span style="width: 9px; height: 9px; border-radius: 50%; background: #16d5ff; box-shadow: 0 0 14px rgba(22,213,255,0.9);"></span>
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #4c6075; writing-mode: vertical-rl;">ST-01</span>
-        </div>
-        <div style="border-radius: 18px; padding: 1px; background: linear-gradient(160deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.06) 30%, rgba(22,213,255,0.25) 65%, rgba(125,92,240,0.38) 100%);">
-          <div style="border-radius: 17px; background: rgba(12,16,24,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 36px 40px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #6c7d8e;">MOD-001 · STATIC SYSTEMS</span>
-              <span style="display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 1000px; background: rgba(47,208,107,0.1); border: 1px solid rgba(47,208,107,0.35); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #2fd06b;">● ASSEMBLED</span>
-            </div>
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 14px; color: #F2F6FC;">Simple Blog</h3>
-            <p style="font-size: 15px; line-height: 1.7; color: #8e9ba8; margin: 0 0 24px; max-width: 640px; text-wrap: pretty;">An ultra-light publishing engine for Golang insights, interview notes and project management writing — the whole static site ships under 100 KB on a Gin server, with hand-built UX interactions.</p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">GOLANG</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(22,213,255,0.3); color: #16d5ff; background: rgba(22,213,255,0.05);">GIN</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(125,92,240,0.4); color: #a78bfa; background: rgba(125,92,240,0.07);">VUE.JS</span>
-              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.14); color: #8e9ba8; background: rgba(255,255,255,0.03);">&lt; 100 KB</span>
-            </div>
-            <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
-              <a href="https://github.com/codehand" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #16d5ff; text-decoration: none;" style-hover="text-shadow: 0 0 16px rgba(22,213,255,0.8);">↳ Repository</a>
-              <a href="https://next1million.xyz/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #8e9ba8; text-decoration: none;" style-hover="color: #E8EDF5;">⌁ Live — next1million.xyz</a>
-            </div>
-          </div>
-        </div>
-        <!-- conveyor belt under card -->
-        <div style="margin-top: 0; height: 16px; border-radius: 0 0 10px 10px; border: 1px solid rgba(255,255,255,0.09); border-top: none; background-image: repeating-linear-gradient(90deg, rgba(22,213,255,0.16) 0px, rgba(22,213,255,0.16) 22px, rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 56px); animation: beltMove 1.4s linear infinite;"></div>
-        <div style="display: flex; justify-content: space-between; padding: 0 36px; margin-top: -3px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-          <span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.16); background: #0d1117; animation: spinSlow 3s linear infinite; border-top-color: rgba(22,213,255,0.5);"></span>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ======================= AI INSPECTION / SKILLS ======================= -->
-  <section id="inspection" data-screen-label="AI inspection skills" style="position: relative; padding: 140px 40px; max-width: 1140px; margin: 0 auto;">
-
-    <div data-reveal="up" style="transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); margin-bottom: 70px;">
-      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #7d5cf0; margin-bottom: 16px;">✦ CHECKPOINT 02 — AI INSPECTION</div>
-      <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 18px; color: #F2F6FC;">Quality control scan</h2>
-      <p style="max-width: 520px; font-size: 16px; line-height: 1.7; color: #8e9ba8; margin: 0; text-wrap: pretty;">Every module passes through automated capability inspection. Calibration values measured over 11 years of production.</p>
-    </div>
-
-    <div data-reveal="up" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); border-radius: 20px; padding: 1px; background: linear-gradient(160deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.06) 25%, rgba(125,92,240,0.35) 60%, rgba(22,213,255,0.3) 100%); position: relative;">
-      <div style="border-radius: 19px; background: rgba(12,16,24,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 44px; position: relative; overflow: hidden;">
-
-        <!-- scan beam -->
-        <div style="position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(22,213,255,0.8), transparent); box-shadow: 0 0 24px rgba(22,213,255,0.6); animation: scanY 5s ease-in-out infinite alternate; pointer-events: none;"></div>
-
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; flex-wrap: wrap; gap: 12px;">
-          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: #6c7d8e;">UNIT: MOFY-SR-ENG · SCAN IN PROGRESS</span>
-          <span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #2fd06b;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2fd06b; box-shadow: 0 0 10px rgba(47,208,107,0.9); animation: blink 1.8s ease-in-out infinite;"></span>ALL SYSTEMS NOMINAL</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px;">
-
-          <!-- Backend -->
-          <div style="display: flex; flex-direction: column; gap: 22px;">
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.1em; color: #16d5ff; margin: 0; padding-bottom: 12px; border-bottom: 1px solid rgba(22,213,255,0.2);">BACKEND SYSTEMS · 10+ YRS</h3>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Golang</span><span style="font-family: 'Space Grotesk', sans-serif; color: #16d5ff;">99%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="99" style="height: 100%; width: 99%; border-radius: 3px; background: linear-gradient(90deg, #16d5ff, #01a2ef); box-shadow: 0 0 12px rgba(22,213,255,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Docker</span><span style="font-family: 'Space Grotesk', sans-serif; color: #16d5ff;">90%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="90" style="height: 100%; width: 90%; border-radius: 3px; background: linear-gradient(90deg, #16d5ff, #01a2ef); box-shadow: 0 0 12px rgba(22,213,255,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Kubernetes</span><span style="font-family: 'Space Grotesk', sans-serif; color: #16d5ff;">80%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="80" style="height: 100%; width: 80%; border-radius: 3px; background: linear-gradient(90deg, #16d5ff, #01a2ef); box-shadow: 0 0 12px rgba(22,213,255,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Node.js</span><span style="font-family: 'Space Grotesk', sans-serif; color: #16d5ff;">70%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="70" style="height: 100%; width: 70%; border-radius: 3px; background: linear-gradient(90deg, #16d5ff, #01a2ef); box-shadow: 0 0 12px rgba(22,213,255,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-          </div>
-
-          <!-- Frontend -->
-          <div style="display: flex; flex-direction: column; gap: 22px;">
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.1em; color: #a78bfa; margin: 0; padding-bottom: 12px; border-bottom: 1px solid rgba(125,92,240,0.3);">INTERFACE LAYER · 8+ YRS</h3>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Next.js</span><span style="font-family: 'Space Grotesk', sans-serif; color: #a78bfa;">90%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="90" style="height: 100%; width: 90%; border-radius: 3px; background: linear-gradient(90deg, #7d5cf0, #a78bfa); box-shadow: 0 0 12px rgba(125,92,240,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Vue.js</span><span style="font-family: 'Space Grotesk', sans-serif; color: #a78bfa;">85%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="85" style="height: 100%; width: 85%; border-radius: 3px; background: linear-gradient(90deg, #7d5cf0, #a78bfa); box-shadow: 0 0 12px rgba(125,92,240,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">React</span><span style="font-family: 'Space Grotesk', sans-serif; color: #a78bfa;">70%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="70" style="height: 100%; width: 70%; border-radius: 3px; background: linear-gradient(90deg, #7d5cf0, #a78bfa); box-shadow: 0 0 12px rgba(125,92,240,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Flutter</span><span style="font-family: 'Space Grotesk', sans-serif; color: #a78bfa;">60%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="60" style="height: 100%; width: 60%; border-radius: 3px; background: linear-gradient(90deg, #7d5cf0, #a78bfa); box-shadow: 0 0 12px rgba(125,92,240,0.6); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-          </div>
-
-          <!-- Operations -->
-          <div style="display: flex; flex-direction: column; gap: 22px;">
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.1em; color: #9fb4c4; margin: 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.14);">OPERATIONS · HUMAN LAYER</h3>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Fullstack delivery</span><span style="font-family: 'Space Grotesk', sans-serif; color: #9fb4c4;">90%</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="90" style="height: 100%; width: 90%; border-radius: 3px; background: linear-gradient(90deg, #4c6075, #9fb4c4); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">Leadership</span><span style="font-family: 'Space Grotesk', sans-serif; color: #9fb4c4;">5+ yrs</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="78" style="height: 100%; width: 78%; border-radius: 3px; background: linear-gradient(90deg, #4c6075, #9fb4c4); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px;"><span style="font-weight: 600; color: #E8EDF5;">English</span><span style="font-family: 'Space Grotesk', sans-serif; color: #9fb4c4;">Intermediate</span></div>
-              <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.06); overflow: hidden;"><div data-bar="62" style="height: 100%; width: 62%; border-radius: 3px; background: linear-gradient(90deg, #4c6075, #9fb4c4); transition: width 1.4s cubic-bezier(0.22,1,0.36,1);"></div></div>
-            </div>
-            <div style="margin-top: 6px; padding: 14px 16px; border-radius: 10px; border: 1px dashed rgba(47,208,107,0.4); background: rgba(47,208,107,0.05); font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.1em; color: #2fd06b;">✓ INSPECTION PASSED — CLEARED FOR DEPLOYMENT</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- career trace -->
-    <div data-reveal="up" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); margin-top: 56px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-      <span style="font-family: ‘Space Grotesk’, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: #4c6075; margin-right: 8px;">PRODUCTION HISTORY →</span>
-      <span style="font-size: 12px; padding: 6px 14px; border-radius: 1000px; border: 1px solid rgba(255,255,255,0.12); color: #8e9ba8;">Buymed ‘24–25</span>
-      <span style="color: #16d5ff; font-size: 11px;">→</span>
-      <span style="font-size: 12px; padding: 6px 14px; border-radius: 1000px; border: 1px solid rgba(255,255,255,0.12); color: #8e9ba8;">Sky Mavis ‘23–24</span>
-      <span style="color: #16d5ff; font-size: 11px;">→</span>
-      <span style="font-size: 12px; padding: 6px 14px; border-radius: 1000px; border: 1px solid rgba(255,255,255,0.12); color: #8e9ba8;">Buymed ’20–23</span>
-      <span style="color: #16d5ff; font-size: 11px;">→</span>
-      <span style="font-size: 12px; padding: 6px 14px; border-radius: 1000px; border: 1px solid rgba(255,255,255,0.12); color: #8e9ba8;">Techub IO ’19–20</span>
-      <span style="color: #16d5ff; font-size: 11px;">→</span>
-      <span style="font-size: 12px; padding: 6px 14px; border-radius: 1000px; border: 1px solid rgba(255,255,255,0.12); color: #8e9ba8;">Giao Hang Nhanh ’17–19</span>
-      <span style="color: #16d5ff; font-size: 11px;">→</span>
-      <span style="font-size: 12px; padding: 6px 14px; border-radius: 1000px; border: 1px solid rgba(255,255,255,0.12); color: #8e9ba8;">+2 earlier</span>
-    </div>
-  </section>
-
-  <!-- ======================= CONTACT ======================= -->
-  <section id="contact" data-screen-label="Contact" style="position: relative; padding: 120px 40px 60px; max-width: 1140px; margin: 0 auto;">
-    <div data-parallax="0.06" style="position: absolute; top: 0; left: 30%; width: 560px; height: 380px; border-radius: 50%; background: radial-gradient(ellipse, rgba(22,213,255,0.1) 0%, rgba(125,92,240,0.08) 45%, transparent 70%); filter: blur(14px); pointer-events: none;"></div>
-
-    <div data-reveal="up" style="transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1); position: relative; text-align: center; padding: 40px 0 80px;">
-      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: #16d5ff; margin-bottom: 20px;">✦ FINAL STATION — DISPATCH</div>
-      <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.02em; line-height: 1.04; margin: 0 0 22px; color: #F2F6FC;">Have a system<br>to assemble?</h2>
-      <p style="max-width: 460px; margin: 0 auto 44px; font-size: 16px; line-height: 1.7; color: #8e9ba8; text-wrap: pretty;">The line has capacity. Send the spec and production starts.</p>
-      <a href="mailto:tamthanh770@gmail.com" style="display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; border-radius: 12px; background: linear-gradient(135deg, #16d5ff 0%, #7d5cf0 100%); color: #04121a; font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 0 44px rgba(22,213,255,0.3), 0 0 80px rgba(125,92,240,0.2);" style-hover="box-shadow: 0 0 64px rgba(22,213,255,0.5), 0 0 120px rgba(125,92,240,0.35); transform: translateY(-2px);">
-        Start a project
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-      </a>
-
-      <div style="display: flex; justify-content: center; gap: 36px; margin-top: 56px; flex-wrap: wrap;">
-        <a href="mailto:tamthanh770@gmail.com" style="display: inline-flex; align-items: center; gap: 9px; font-size: 14px; color: #8e9ba8; text-decoration: none;" style-hover="color: #16d5ff;">✉ tamthanh770@gmail.com</a>
-        <a href="https://www.linkedin.com/in/mofy-nguyen" target="_blank" style="display: inline-flex; align-items: center; gap: 9px; font-size: 14px; color: #8e9ba8; text-decoration: none;" style-hover="color: #16d5ff;">in/ mofy-nguyen</a>
-        <span style="display: inline-flex; align-items: center; gap: 9px; font-size: 14px; color: #8e9ba8;">◉ Ho Chi Minh City, VN</span>
-      </div>
-    </div>
-
-    <footer style="border-top: 1px solid rgba(255,255,255,0.07); padding: 28px 0 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.14em; color: #4c6075;">MOFY.FACTORY — UNIT 2026 · ALL MODULES TESTED</span>
-      <span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: 0.14em; color: #4c6075;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2fd06b; animation: blink 2s ease-in-out infinite;"></span>LINE STATUS: OPERATIONAL</span>
-    </footer>
-  </section>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  componentDidMount() {
-    // --- scroll reveal -----------------------------------------------------
-    const reveals = Array.from(document.querySelectorAll('[data-reveal]'));
-    reveals.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.top > window.innerHeight * 0.82) {
-        const dir = el.getAttribute('data-reveal');
-        el.style.opacity = '0';
-        el.style.transform =
-          dir === 'left' ? 'translateX(-70px)' :
-          dir === 'right' ? 'translateX(90px)' :
-          'translateY(54px)';
-      }
-    });
-    this._io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.style.opacity = '1';
-          en.target.style.transform = 'none';
-          this._io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((el) => this._io.observe(el));
-
-    // --- calibration bars fill on view ------------------------------------
-    const bars = Array.from(document.querySelectorAll('[data-bar]'));
-    bars.forEach((el) => { el.style.width = '0%'; });
-    // Observe the full-width parent track (the bar itself is zero-width, so
-    // an observer on it would never intersect).
-    this._ioBar = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          const bar = en.target.querySelector('[data-bar]');
-          if (bar) {
-            setTimeout(() => { bar.style.width = bar.getAttribute('data-bar') + '%'; }, 150);
-          }
-          this._ioBar.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.35 });
-    bars.forEach((el) => { if (el.parentElement) this._ioBar.observe(el.parentElement); });
-
-    // --- parallax orbs ------------------------------------------------------
-    this._parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
-    this._ticking = false;
-    this._onScroll = () => {
-      if (this._ticking) return;
-      this._ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        this._parallaxEls.forEach((el) => {
-          const f = parseFloat(el.getAttribute('data-parallax')) || 0;
-          el.style.transform = 'translateY(' + (y * f) + 'px)';
-        });
-        this._ticking = false;
-      });
-    };
-    window.addEventListener('scroll', this._onScroll, { passive: true });
-
-    // --- hero 3D kinetic sculpture -----------------------------------------
-    this._init3D();
+<script>
+(function(){
+  var CASES={"process": ["How often it happens, what each run costs, and the number that would count as fixed.", "The new flow on one page: who approves what, and what stays manual.", "Agents build the smallest flow that removes one whole step.", "Old way and new way run side by side on the same inputs. Any difference stops it.", "One team uses it first, with a way back to the old flow.", "I compare the result with the number we set, then sign off the rollout."], "idea": ["Who wants it, what they use today, and which result would stop the project.", "What the first version does, what waits, and what each user costs to serve.", "Agents work phase by phase, so there is something to try early.", "Automated tests, bots that use it like a person, and a second agent that judges.", "A real build on a real phone, then a closed test.", "Store page, privacy, pricing and rollout are checked off before it goes live."], "system": ["What breaks, what it costs to keep, and what must never stop.", "Which part moves first, and how old and new live together until it has.", "Agents replace one part at a time behind the same interface.", "Both versions must give the same answer before anyone is moved over.", "A small share of the traffic first, with a switch back.", "The old part is turned off only after I sign off the new one."]},TITLES={"process": "A slow manual process", "idea": "A product idea", "system": "An ageing system"};
+  var $=function(s,r){return (r||document).querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st=all('.station'),runner=$('#runner'),run=$('#run'),mine=$('#mine'),send=$('#send'),form=$('#form'),timers=[],at=-1;
+  function place(i){var b=$('.bay',st[i]),r=run.getBoundingClientRect(),q=b.getBoundingClientRect();
+    runner.style.transform='translate('+(q.left-r.left-4)+'px,'+(q.bottom-r.top-runner.offsetHeight+2)+'px)'}
+  function jump(i){runner.style.transition='none';var b=$('.bay',st[i]).getBoundingClientRect(),r=run.getBoundingClientRect();
+    runner.style.transform='translate('+(-innerWidth*.2-90)+'px,'+(b.bottom-r.top-runner.offsetHeight+2)+'px)';runner.offsetWidth;runner.style.transition=''}
+  function kind(){return form.elements['case'].value}
+  function mail(){var k=kind(),own=mine.value.trim();
+    var body='Hi Mofy,\n\nMy problem: '+(own||TITLES[k])+'\nIt is closest to: '+TITLES[k]+'\n\nHow often it happens or who needs it:\nWhat it costs today:\nWhat would count as solved:\n';
+    send.href='mailto:tamthanh770@gmail.com?subject='+encodeURIComponent('A problem for the line: '+(own||TITLES[k]).slice(0,80))+'&body='+encodeURIComponent(body)}
+  function go(){timers.forEach(clearTimeout);timers=[];
+    CASES[kind()].forEach(function(t,i){$('p',st[i]).textContent=t});mail();
+    if(calm){st.forEach(function(s){s.classList.add('on')});at=5;place(5);return}
+    st.forEach(function(s){s.classList.remove('on')});jump(0);
+    var top=null,t=60;
+    st.forEach(function(s,i){var y=s.offsetTop;
+      if(top!==null&&y!==top){(function(i){timers.push(setTimeout(function(){jump(i)},t))})(i);t+=60}
+      top=y;
+      timers.push(setTimeout(function(){at=i;place(i)},t));
+      timers.push(setTimeout(function(){s.classList.add('on')},t+620));t+=1500});
   }
+  form.addEventListener('change',function(e){if(e.target.name==='case')go()});
+  mine.addEventListener('input',mail);
+  form.addEventListener('submit',function(e){e.preventDefault();go();run.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
+  addEventListener('resize',function(){if(at>=0)place(at);lift()});
+  mail();
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.35});o.observe(run)}else go();
 
-  _init3D() {
-    const tryInit = () => {
-      if (window.THREE) { this._setupScene(); return; }
-      this._threeTimer = setTimeout(tryInit, 100);
-    };
-    tryInit();
-  }
-
-  _setupScene() {
-    const THREE = window.THREE;
-    const host = document.querySelector('[data-hero-3d]');
-    if (!host || this._renderer3d) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth < 768;
-    const W = Math.max(host.clientWidth, 10);
-    const H = Math.max(host.clientHeight, 10);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1), isMobile ? 1.25 : 1.75));
-    renderer.setSize(W, H);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    host.appendChild(renderer.domElement);
-    this._renderer3d = renderer;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 60);
-    camera.position.set(0, 0.55, 9.2);
-    camera.lookAt(0, 0, 0);
-
-    // soft studio lighting: warm key, cool cyan fill, violet rim
-    scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x10141d, 0.6));
-    const key = new THREE.DirectionalLight(0xfff1e0, 1.15); key.position.set(-4, 5, 4); scene.add(key);
-    const fill = new THREE.DirectionalLight(0x9fd8ff, 0.45); fill.position.set(5, 0.5, 2); scene.add(fill);
-    const rim = new THREE.PointLight(0x7d5cf0, 1.8, 12); rim.position.set(0, 0, 0.6); scene.add(rim);
-
-    const root = new THREE.Group();
-    root.rotation.set(0.16, -0.5, 0.06);
-    if (isMobile) root.scale.setScalar(0.7);
-    scene.add(root);
-
-    // warm ceramic material (shared)
-    const ceramic = new THREE.MeshPhysicalMaterial({ color: 0xf2f0f5, roughness: 0.32, metalness: 0.03, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-
-    // segmented ring — 4 independent torus arcs
-    const segGeo = new THREE.TorusGeometry(1.7, 0.3, 26, 44, Math.PI * 0.42);
-    const segs = [];
-    for (let i = 0; i < 4; i++) {
-      const m = new THREE.Mesh(segGeo, ceramic);
-      const base = i * Math.PI / 2 + Math.PI * 0.04;
-      m.rotation.z = base;
-      root.add(m);
-      segs.push({ m, mid: base + Math.PI * 0.21, i });
-    }
-
-    // soft radial glow sprite texture
-    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
-    const cx2 = cv.getContext('2d');
-    const grad = cx2.createRadialGradient(64, 64, 0, 64, 64, 64);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.35, 'rgba(255,255,255,0.5)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    cx2.fillStyle = grad; cx2.fillRect(0, 0, 128, 128);
-    const glowTex = new THREE.CanvasTexture(cv);
-    const mkGlow = (color, size) => {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-      s.scale.setScalar(size);
-      return s;
-    };
-
-    // central glowing beam — translucent shell + violet core + bloom sprites
-    const beamPivot = new THREE.Group();
-    beamPivot.rotation.set(1.05, 0.25, 0.5);
-    root.add(beamPivot);
-    const beam = new THREE.Group();
-    beamPivot.add(beam);
-    beam.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 5.4), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.15, metalness: 0, transparent: true, opacity: 0.16 })));
-    beam.add(new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.085, 5.5), new THREE.MeshBasicMaterial({ color: 0xa78bfa })));
-    const glows = [mkGlow(0x7d5cf0, 1.9), mkGlow(0x7d5cf0, 1.1), mkGlow(0x16d5ff, 0.9)];
-    glows[1].position.z = 2.5;
-    glows[2].position.z = -2.5;
-    glows.forEach((s) => beam.add(s));
-
-    // golden token orbiting the ring
-    const token = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 24), new THREE.MeshStandardMaterial({ color: 0xd7a137, metalness: 0.75, roughness: 0.25 }));
-    token.add(mkGlow(0xffbc5e, 0.55));
-    root.add(token);
-
-    // chatbot-agent head — ceramic head, glowing cyan eyes, antenna
-    const bot = new THREE.Group();
-    bot.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.22), ceramic));
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x16d5ff });
-    const eyeGeo = new THREE.BoxGeometry(0.055, 0.075, 0.02);
-    const eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.07, 0.02, 0.115);
-    const eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.07, 0.02, 0.115);
-    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.12, 8), ceramic);
-    antenna.position.y = 0.19;
-    const antennaTip = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), new THREE.MeshBasicMaterial({ color: 0x7d5cf0 }));
-    antennaTip.position.y = 0.26;
-    bot.add(eyeL, eyeR, antenna, antennaTip, mkGlow(0x16d5ff, 0.5));
-    root.add(bot);
-
-    // code-terminal block — dark slate slab with glowing ">" prompt + cursor
-    const codeBlock = new THREE.Group();
-    const slate = new THREE.MeshPhysicalMaterial({ color: 0x222a38, roughness: 0.35, metalness: 0.2, clearcoat: 0.4, clearcoatRoughness: 0.3 });
-    codeBlock.add(new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.32, 0.08), slate));
-    const promptMat = new THREE.MeshBasicMaterial({ color: 0xa78bfa });
-    const barGeo = new THREE.BoxGeometry(0.13, 0.035, 0.02);
-    const chevTop = new THREE.Mesh(barGeo, promptMat); chevTop.position.set(-0.1, 0.035, 0.045); chevTop.rotation.z = -0.7;
-    const chevBot = new THREE.Mesh(barGeo, promptMat); chevBot.position.set(-0.1, -0.035, 0.045); chevBot.rotation.z = 0.7;
-    const cursorMat = new THREE.MeshBasicMaterial({ color: 0x16d5ff, transparent: true });
-    const cursor = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.035, 0.02), cursorMat);
-    cursor.position.set(0.08, -0.06, 0.045);
-    codeBlock.add(chevTop, chevBot, cursor, mkGlow(0x7d5cf0, 0.5));
-    root.add(codeBlock);
-
-    // floating fins / panels / wedges
-    const finGroup = new THREE.Group();
-    root.add(finGroup);
-    const panelGeo = new THREE.BoxGeometry(0.46, 0.025, 0.26);
-    const finGeo = new THREE.ConeGeometry(0.13, 0.3, 3);
-    const wedgeGeo = new THREE.BoxGeometry(0.16, 0.05, 0.34);
-    const finCount = isMobile ? 4 : 8;
-    const fins = [];
-    for (let i = 0; i < finCount; i++) {
-      const geo = i % 3 === 0 ? finGeo : (i % 3 === 1 ? panelGeo : wedgeGeo);
-      const f = new THREE.Mesh(geo, ceramic);
-      finGroup.add(f);
-      fins.push({ f, a0: (i / finCount) * Math.PI * 2, r: 2.3 + (i % 3) * 0.25, tilt: (i % 2 ? 1 : -1) });
-    }
-
-    // --- seamless 6s loop (all angular motion = integer revolutions) --------
-    const TWO_PI = Math.PI * 2;
-    const t0 = performance.now();
-    let px = 0, py = 0, vx = 0, vy = 0;
-    this._onMouse3d = (e) => {
-      px = (e.clientX / window.innerWidth - 0.5) * 2;
-      py = (e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    if (!reduced) window.addEventListener('mousemove', this._onMouse3d, { passive: true });
-
-    const renderFrame = (now) => {
-      const loop = ((now - t0) / 1000 % 6) / 6;       // 0..1 over 6s
-      const ph = loop * TWO_PI;
-      const open = 0.5 - 0.5 * Math.cos(ph);          // assemble → open → reassemble
-
-      segs.forEach((s, i) => {
-        const sep = open * (0.5 + (i % 2) * 0.18);
-        s.m.position.set(Math.cos(s.mid) * sep, Math.sin(s.mid) * sep, (i % 2 ? 1 : -1) * open * 0.42);
-        s.m.rotation.x = (i % 2 ? 1 : -1) * open * 0.5;
-        s.m.rotation.y = Math.sin(ph + i) * 0.1 * open;
-      });
-
-      beam.position.z = Math.sin(ph) * 0.85;
-      beamPivot.rotation.z = 0.5 + Math.sin(ph) * 0.18;
-      const pulse = 0.75 + 0.25 * Math.sin(ph * 2);
-      glows[0].material.opacity = 0.55 * pulse + open * 0.3;
-      glows[1].material.opacity = 0.45 * pulse;
-      glows[2].material.opacity = 0.45 * pulse;
-      rim.intensity = 1.4 + open * 1.2 + Math.sin(ph * 2) * 0.25;
-
-      token.position.set(Math.cos(ph) * 2.15, Math.sin(ph) * 1.98, Math.sin(ph * 2) * 0.3);
-
-      // bot + code block orbit, evenly phased thirds around the same loop
-      const ba = ph + TWO_PI / 3;
-      bot.position.set(Math.cos(ba) * 2.3, Math.sin(ba) * 2.0, Math.cos(ba * 2) * 0.35);
-      bot.rotation.y = Math.sin(ph) * 0.5 - 0.2;
-      bot.rotation.z = Math.sin(ph + 1) * 0.12;
-      bot.position.y += Math.sin(ph * 2 + 1) * 0.06;
-
-      const ca = ph + TWO_PI * 2 / 3;
-      codeBlock.position.set(Math.cos(ca) * 2.25, Math.sin(ca) * 2.05, Math.sin(ca * 2) * 0.3);
-      codeBlock.rotation.y = Math.sin(ph + 2) * 0.5 + 0.2;
-      codeBlock.rotation.x = Math.sin(ph) * 0.15;
-      cursorMat.opacity = 0.5 + 0.5 * Math.sin(ph * 6);   // blinking cursor, seamless
-
-      fins.forEach((fn, i) => {
-        const a = fn.a0 + ph;
-        const r = fn.r + open * 0.5;
-        fn.f.position.set(Math.cos(a) * r, Math.sin(a) * r * 0.8, fn.tilt * (0.3 + open * 0.5) * Math.sin(a + i));
-        fn.f.rotation.set(a * fn.tilt, a, Math.sin(ph + i));
-      });
-
-      root.position.y = Math.sin(ph) * 0.07;
-      vx += (px - vx) * 0.04;
-      vy += (py - vy) * 0.04;
-      root.rotation.y = -0.5 + vx * 0.1 + Math.sin(ph) * 0.05;
-      root.rotation.x = 0.16 + vy * 0.06;
-
-      renderer.render(scene, camera);
-    };
-
-    if (reduced) {
-      renderFrame(t0 + 900);   // static assembled-ish frame
-    } else {
-      const tick = (now) => { this._raf3d = requestAnimationFrame(tick); renderFrame(now); };
-      this._io3d = new IntersectionObserver((en) => {
-        const vis = en[0].isIntersecting;
-        if (vis && !this._raf3d) this._raf3d = requestAnimationFrame(tick);
-        if (!vis && this._raf3d) { cancelAnimationFrame(this._raf3d); this._raf3d = 0; }
-      });
-      this._io3d.observe(host);
-    }
-
-    this._ro3d = new ResizeObserver(() => {
-      const w = Math.max(host.clientWidth, 10);
-      const h = Math.max(host.clientHeight, 10);
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      if (reduced) renderFrame(t0 + 900);
-    });
-    this._ro3d.observe(host);
-  }
-
-  componentWillUnmount() {
-    if (this._io) this._io.disconnect();
-    if (this._ioBar) this._ioBar.disconnect();
-    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
-    if (this._threeTimer) clearTimeout(this._threeTimer);
-    if (this._raf3d) cancelAnimationFrame(this._raf3d);
-    if (this._io3d) this._io3d.disconnect();
-    if (this._ro3d) this._ro3d.disconnect();
-    if (this._onMouse3d) window.removeEventListener('mousemove', this._onMouse3d);
-    if (this._renderer3d) {
-      const el = this._renderer3d.domElement;
-      if (el && el.parentNode) el.parentNode.removeChild(el);
-      this._renderer3d.dispose();
-      this._renderer3d = null;
-    }
-  }
-
-  renderVals() {
-    return {
-      yearsExperience: (new Date().getFullYear() - 2014) + '+'
-    };
-  }
-}
+  var fl=all('.floor'),lif=$('#lift'),open=fl.length-1;
+  function lift(){lif.style.transform='translateY('+(fl[open].offsetTop-$('.shaft').offsetTop)+'px)'}
+  function pick(i){open=i;fl.forEach(function(f,j){f.classList.toggle('lit',j===i);$('button',f).setAttribute('aria-expanded',j===i)});lift();setTimeout(lift,calm?0:320)}
+  fl.forEach(function(f,i){$('button',f).addEventListener('click',function(){pick(i)})});
+  pick(open);
+  if('IntersectionObserver' in window&&!calm){var o2=new IntersectionObserver(function(e){if(e[0].isIntersecting){o2.disconnect();if(open===fl.length-1)setTimeout(function(){if(open===fl.length-1)pick(4)},700)}},{threshold:.3});o2.observe($('.tower'))}
+})();
 </script>
 </body>
 </html>
