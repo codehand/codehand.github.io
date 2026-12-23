@@ -45,10 +45,10 @@ img,svg{display:block}
 /* hero: sky above, factory floor below */
 .sky{background:var(--sky);color:var(--ink);overflow:hidden;position:relative}
 .nav{display:flex;align-items:center;gap:clamp(16px,3vw,36px);padding-block:22px;font-weight:500}
-.nav a{text-decoration:none;padding-block:8px}
+.nav a{text-decoration:none;padding-block:10px}
 .nav a:hover{text-decoration:underline}
 .nav .home{font-weight:700;font-size:1.25rem;margin-right:auto}
-.line{width:min(100%,1060px);margin-inline:auto;overflow:visible;margin-top:clamp(8px,1vw,20px)}
+.line{width:min(100%,1060px,165vh);margin-inline:auto;overflow:visible;margin-top:clamp(8px,1vw,20px)}
 .lead{background:var(--ink);padding-block:clamp(36px,5vw,72px) clamp(64px,8vw,120px)}
 .lead .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
 .lead p{font-size:1.25rem;line-height:1.5;color:#e4e0ff}
@@ -72,7 +72,7 @@ img,svg{display:block}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .own input{width:100%;font:500 1.125rem/1.2 "Space Grotesk",sans-serif;color:var(--ink);background:var(--wht);border:0;border-radius:0;padding:18px 20px}
 .own input::placeholder{color:#6a6594}
-.run{position:relative;margin-top:clamp(48px,6vw,84px)}
+.run{scroll-margin-top:28px;position:relative;margin-top:clamp(48px,6vw,84px)}
 .stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:18px}
 .bay{position:relative;height:122px;margin-bottom:46px}
 .stations::before{content:"";position:absolute;left:-50vw;right:-50vw;top:122px;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--ink);animation:roll 1.6s linear infinite}
@@ -97,7 +97,7 @@ img,svg{display:block}
 .job dl{margin-top:26px;display:grid;gap:18px}
 .job dt{font-weight:700;font-size:1.0625rem}
 .job dd{font-size:1.125rem;line-height:1.48}
-.job .link{display:inline-block;margin-top:26px;font-weight:700}
+.job .link{display:inline-block;margin-top:16px;padding-block:10px;font-weight:700}
 .workhead{padding-top:clamp(64px,9vw,128px)}
 .kanban{background:var(--ink)}.kanban dd{color:#d9d4f7}
 .tank{background:var(--grn);color:var(--ink)}
@@ -142,9 +142,9 @@ img,svg{display:block}
 .sit{width:92px;margin-top:clamp(40px,6vw,80px);margin-left:auto}
 .sit svg{width:100%;overflow:visible}
 .foot{background:var(--ink);color:var(--wht);padding-block:26px 34px}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;font-weight:500}
-.foot span{margin-right:auto;padding-block:4px}
-.foot a{padding-block:4px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:4px 30px;font-weight:500}
+.foot span{margin-right:auto;padding-block:9px}
+.foot a{padding-block:9px}
 
 
 .mv{animation:mv 4s infinite}@keyframes mv{0%,56%{transform:none;animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{transform:translateX(325px)}}
@@ -184,11 +184,14 @@ body{font-size:1.0625rem}
 .stations{grid-template-columns:minmax(0,1fr);row-gap:34px}
 .bay{margin-bottom:38px;height:112px}
 .prop{right:auto;left:84px;width:176px}
-.paw{right:auto;left:270px}
-.tower{padding-left:70px;margin-right:16px}.shaft{left:10px;width:52px}.lift{left:2px;width:48px;border-width:5px}.lift svg{width:36px}
-.floor button{padding-inline:14px 6px}.room{width:92px}
+.paw{right:auto;left:min(270px,calc(100% - 52px))}
+.nav a{padding-block:12px}.foot span{width:100%}
+.tower{padding:10px 10px 10px 62px;margin-right:12px;box-shadow:12px 12px 0 var(--viod)}.shaft{left:10px;top:10px;bottom:10px;width:46px}.lift{left:2px;width:42px;height:58px;border-width:4px}.lift svg{width:32px}
+.floor button{position:relative;padding-inline:14px}.room{position:absolute;right:8px;bottom:0;width:76px}
+.more p{padding-inline:14px}
 .who span{font-size:1rem;line-height:1.35;display:block}.who i{display:block}.who i::before{content:none!important}
 }
+@media (max-width:350px){.room{width:56px}.who span{font-size:.9375rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -231,7 +234,7 @@ body{font-size:1.0625rem}
     <p class="intro">Pick the one closest to yours, or describe it, and follow it through the six steps I use.</p>
     <form id="form">
       <fieldset class="picks"><legend class="vh">What kind of problem is it?</legend><label class="pick"><input type="radio" name="case" value="process"><span><b>A slow manual process</b><small>Something is copied, checked or chased by hand</small></span></label><label class="pick"><input type="radio" name="case" value="idea" checked><span><b>A product idea</b><small>You want it real, and small enough to test</small></span></label><label class="pick"><input type="radio" name="case" value="system"><span><b>An ageing system</b><small>It works, but every change is slow or risky</small></span></label></fieldset>
-      <div class="own"><label><span class="vh">Describe your problem in one sentence</span><input id="mine" type="text" maxlength="200" autocomplete="off" placeholder="In one sentence: what is slow, missing or breaking?"></label><button class="btn" type="submit">Send it down the line</button></div>
+      <div class="own"><label><span class="vh">Describe your problem in one sentence</span><input id="mine" type="text" maxlength="200" autocomplete="off" placeholder="What is slow or breaking?"></label><button class="btn" type="submit">Send it down the line</button></div>
     </form>
     <div class="run" id="run">
       <ol class="stations"><li class="station" data-i="0"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><g transform="rotate(-4)"><rect x="-42" y="-86" width="84" height="80" fill="#ff9ed2"/><rect x="-42" y="-86" width="84" height="14" fill="#e0609f"/><path fill="#0c0a33" d="M-3.3 -36.9V-38.2Q-3.3 -41.1 -2.1 -42.9Q-1 -44.8 1.6 -46L2.5 -46.5Q5 -47.6 6.4 -49Q7.7 -50.3 7.7 -52.6Q7.7 -54.2 6.9 -55.3Q6.1 -56.5 4.7 -57.1Q3.2 -57.7 1.2 -57.7Q-0.8 -57.7 -2.4 -57Q-4 -56.4 -4.9 -55Q-5.8 -53.7 -5.8 -51.7V-50.4H-13.1V-51.6Q-13.1 -55.4 -11.2 -58.2Q-9.3 -61 -6 -62.5Q-2.8 -64 1.2 -64Q5.2 -64 8.3 -62.5Q11.4 -61.1 13.2 -58.5Q15 -55.9 15 -52.6Q15 -49.2 13.8 -47Q12.6 -44.9 10.7 -43.6Q8.8 -42.3 6.8 -41.3L5.9 -40.9Q4.9 -40.4 4.5 -39.8Q4.1 -39.1 4.1 -37.9V-36.9ZM0.6 -23.2Q-1.6 -23.2 -3.2 -24.7Q-4.7 -26.2 -4.7 -28.5Q-4.7 -30.9 -3.2 -32.4Q-1.6 -33.9 0.6 -33.9Q2.9 -33.9 4.4 -32.4Q5.9 -30.9 5.9 -28.5Q5.9 -26.2 4.4 -24.7Q2.9 -23.2 0.6 -23.2Z"/></g></svg></div><h3>Problem</h3><p>Who wants it, what they use today, and which result would stop the project.</p></li><li class="station" data-i="1"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-40" y="-96" width="80" height="96" fill="#ffffff"/><rect x="-28" y="-84" width="38" height="9" fill="#0c0a33"/><rect x="-28" y="-65" width="11" height="11" fill="#2fd06b"/><rect x="-11" y="-63" width="38" height="7" fill="#b9b3e6"/><rect x="-28" y="-47" width="11" height="11" fill="#2fd06b"/><rect x="-11" y="-45" width="30" height="7" fill="#b9b3e6"/><rect x="-28" y="-29" width="11" height="11" fill="#ff9ed2"/><rect x="-11" y="-27" width="36" height="7" fill="#b9b3e6"/></svg><svg class="paw" viewBox="-32 -32 64 64" aria-hidden="true"><g transform="translate(0 0) rotate(-14) scale(1)"><circle r="29" fill="#2fd06b"/><g fill="#0c0a33"><path d="M0-3c8 0 14 7 14 12 0 7-8 6-14 6s-14 1-14-6c0-5 6-12 14-12z"/><ellipse cx="-14" cy="-6" rx="4.6" ry="6"/><ellipse cx="-5" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="6" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="15" cy="-6" rx="4.6" ry="6"/></g></g></svg></div><h3>PRD</h3><p>What the first version does, what waits, and what each user costs to serve.</p></li><li class="station" data-i="2"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><g transform="translate(-62 0)"><rect x="-2" y="-84" width="4" height="12" fill="#0c0a33"/><circle cy="-86" r="5" fill="#ffbc5e"/><rect x="-21" y="-74" width="42" height="32" fill="#16d5ff"/><circle cx="-8" cy="-59" r="4.5" fill="#0c0a33"/><circle cx="8" cy="-59" r="4.5" fill="#0c0a33"/><rect x="-16" y="-38" width="32" height="30" fill="#16d5ff"/><rect x="-20" y="-8" width="14" height="8" fill="#0c0a33"/><rect x="6" y="-8" width="14" height="8" fill="#0c0a33"/><path d="M16-30L34-24" stroke="#16d5ff" stroke-width="8"/></g><rect x="-26" y="-46" width="46" height="46" fill="#ffbc5e"/><rect x="-26" y="-46" width="46" height="8" fill="#e08a1e"/><rect x="-26" y="-7" width="46" height="7" fill="#e08a1e"/><rect x="-8.0" y="-46" width="10" height="17" fill="#ffffff"/><g class="hoist"><g transform="translate(0 -46)"><rect x="-20" y="-34" width="34" height="34" fill="#ffbc5e"/><rect x="-20" y="-34" width="34" height="6" fill="#e08a1e"/><rect x="-20" y="-7" width="34" height="7" fill="#e08a1e"/><rect x="-8.0" y="-34" width="10" height="12" fill="#ffffff"/></g></g><g transform="translate(58 0)"><rect x="-2" y="-84" width="4" height="12" fill="#0c0a33"/><circle cy="-86" r="5" fill="#ffbc5e"/><rect x="-21" y="-74" width="42" height="32" fill="#2fd06b"/><circle cx="-8" cy="-59" r="4.5" fill="#0c0a33"/><circle cx="8" cy="-59" r="4.5" fill="#0c0a33"/><rect x="-16" y="-38" width="32" height="30" fill="#2fd06b"/><rect x="-20" y="-8" width="14" height="8" fill="#0c0a33"/><rect x="6" y="-8" width="14" height="8" fill="#0c0a33"/><path d="M-16-30L-36-24" stroke="#2fd06b" stroke-width="8"/></g></svg></div><h3>Build</h3><p>Agents work phase by phase, so there is something to try early.</p></li><li class="station" data-i="3"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><path d="M-52 0V-96H52V0H36V-80H-36V0z" fill="#0c0a33"/><rect x="-36" y="-80" width="72" height="80" fill="#16d5ff" fill-opacity=".35"/><rect x="-25" y="-50" width="50" height="50" fill="#ffbc5e"/><rect x="-25" y="-50" width="50" height="8" fill="#e08a1e"/><rect x="-25" y="-7" width="50" height="7" fill="#e08a1e"/><rect x="-5.0" y="-50" width="10" height="18" fill="#ffffff"/><circle cx="0.0" cy="-19" r="14" fill="#2fd06b"/><path d="M-7.0 -19l5 5 9-10" fill="none" stroke="#0c0a33" stroke-width="4.5"/><rect class="scan" x="-36" y="-44" width="72" height="5" fill="#ffffff"/></svg></div><h3>Check</h3><p>Automated tests, bots that use it like a person, and a second agent that judges.</p></li><li class="station" data-i="4"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-30" y="-98" width="60" height="98" rx="9" fill="#0c0a33"/><rect x="-23" y="-88" width="46" height="74" fill="#16d5ff"/><g transform="translate(0 -38)"><rect x="-15" y="-30" width="30" height="30" fill="#ffbc5e"/><rect x="-15" y="-30" width="30" height="5" fill="#e08a1e"/><rect x="-15" y="-7" width="30" height="7" fill="#e08a1e"/><rect x="-5.0" y="-30" width="10" height="11" fill="#ffffff"/></g><rect x="-17" y="-29" width="34" height="7" fill="#ffffff"/><rect class="bar" x="-17" y="-29" width="34" height="7" fill="#2fd06b"/></svg></div><h3>Deploy</h3><p>A real build on a real phone, then a closed test.</p></li><li class="station" data-i="5"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-52" y="-78" width="104" height="78" fill="#ffbc5e"/><rect x="-40" y="-48" width="46" height="34" fill="#16d5ff"/><rect x="16" y="-50" width="26" height="50" fill="#0c0a33"/><circle cx="36" cy="-24" r="3" fill="#ffbc5e"/><g transform="translate(-17 -14)"><rect x="-13" y="-26" width="26" height="26" fill="#ffbc5e"/><rect x="-13" y="-26" width="26" height="4" fill="#e08a1e"/><rect x="-13" y="-7" width="26" height="7" fill="#e08a1e"/><rect x="-5.0" y="-26" width="10" height="9" fill="#ffffff"/></g><path d="M-58.0-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/><path d="M-34.8-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ffffff"/><path d="M-11.6-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/><path d="M11.6-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ffffff"/><path d="M34.8-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/></svg><svg class="paw" viewBox="-32 -32 64 64" aria-hidden="true"><g transform="translate(0 0) rotate(-14) scale(1)"><circle r="29" fill="#2fd06b"/><g fill="#0c0a33"><path d="M0-3c8 0 14 7 14 12 0 7-8 6-14 6s-14 1-14-6c0-5 6-12 14-12z"/><ellipse cx="-14" cy="-6" rx="4.6" ry="6"/><ellipse cx="-5" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="6" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="15" cy="-6" rx="4.6" ry="6"/></g></g></svg></div><h3>Release</h3><p>Store page, privacy, pricing and rollout are checked off before it goes live.</p></li></ol>
@@ -304,10 +307,17 @@ body{font-size:1.0625rem}
   function mail(){var k=kind(),own=mine.value.trim();
     var body='Hi Mofy,\n\nMy problem: '+(own||TITLES[k])+'\nIt is closest to: '+TITLES[k]+'\n\nHow often it happens or who needs it:\nWhat it costs today:\nWhat would count as solved:\n';
     send.href='mailto:tamthanh770@gmail.com?subject='+encodeURIComponent('A problem for the line: '+(own||TITLES[k]).slice(0,80))+'&body='+encodeURIComponent(body)}
-  function go(){timers.forEach(clearTimeout);timers=[];
+  var seen=null,queue=[],busy=false;
+  function tall(){return run.offsetHeight>innerHeight*.95}
+  function next(){if(busy||!queue.length)return;busy=true;queue.sort();var i=queue.shift();
+    if(i===0||st[i].offsetTop!==st[i-1].offsetTop)jump(i);
+    at=i;place(i);timers.push(setTimeout(function(){st[i].classList.add('on')},560));timers.push(setTimeout(function(){busy=false;next()},860))}
+  function follow(){queue=[];busy=false;jump(0);seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seen.unobserve(e.target);queue.push(+e.target.parentNode.dataset.i)}});next()},{rootMargin:'0px 0px -18% 0px',threshold:.9});
+    st.forEach(function(s){seen.observe($('.bay',s))})}
+  function go(){timers.forEach(clearTimeout);timers=[];if(seen){seen.disconnect();seen=null}
     CASES[kind()].forEach(function(t,i){$('p',st[i]).textContent=t});mail();
     if(calm){st.forEach(function(s){s.classList.add('on')});at=5;place(5);return}
-    st.forEach(function(s){s.classList.remove('on')});jump(0);
+    st.forEach(function(s){s.classList.remove('on')});if(tall()){follow();return}jump(0);
     var top=null,t=60;
     st.forEach(function(s,i){var y=s.offsetTop;
       if(top!==null&&y!==top){(function(i){timers.push(setTimeout(function(){jump(i)},t))})(i);t+=60}
@@ -317,10 +327,10 @@ body{font-size:1.0625rem}
   }
   form.addEventListener('change',function(e){if(e.target.name==='case')go()});
   mine.addEventListener('input',mail);
-  form.addEventListener('submit',function(e){e.preventDefault();go();run.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
+  form.addEventListener('submit',function(e){e.preventDefault();mine.blur();go();run.scrollIntoView({behavior:calm?'auto':'smooth',block:tall()?'start':'center'})});
   addEventListener('resize',function(){if(at>=0)place(at);lift()});
   mail();
-  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.35});o.observe(run)}else go();
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.05});o.observe(run)}else go();
 
   var fl=all('.floor'),lif=$('#lift'),open=fl.length-1;
   function lift(){lif.style.transform='translateY('+(fl[open].offsetTop-$('.shaft').offsetTop)+'px)'}
