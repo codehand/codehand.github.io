@@ -1,820 +1,344 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="./assets/img/favicon.png" type="image/png">
-    <meta name="title" content="Codehand | Developer Portfolio">
-    <meta name="description" content="Experienced senior Golang engineer with over ten years of expertise in designing, building, and deploying scalable, efficient backend solutions. Proficient in microservices architecture, RESTful APIs, and cloud technologies.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mofy, business builder: from PRD to release with AI agents</title>
+<meta name="description" content="I take business problems from PRD to release, with AI agents doing the building and me holding the gates. Based in Ho Chi Minh City.">
+<meta property="og:title" content="Mofy, business builder">
+<meta property="og:description" content="From PRD to release, with AI agents doing the building and a person holding every gate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codehand.github.io/">
+<meta property="og:image" content="https://codehand.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16d5ff">
+<link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLXEWJM74K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LLXEWJM74K');</script>
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(./assets/fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(./assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(./assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+:root{--sky:#16d5ff;--ink:#0c0a33;--vio:#5b3ff0;--viod:#2a1a94;--amb:#ffbc5e;--ambd:#e08a1e;--grn:#2fd06b;--pnk:#ff9ed2;--wht:#fff;--pad:clamp(20px,5vw,72px);--max:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--wht);font:400 1.125rem/1.55 "Space Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,5.4rem);line-height:.98}
+h2{font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1.02}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+img,svg{display:block}
+:focus-visible{outline:4px solid var(--amb);outline-offset:3px}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--wht);color:var(--ink);padding:12px 18px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.0625rem;line-height:1.2;color:var(--ink);background:var(--amb);padding:17px 26px;text-decoration:none;box-shadow:6px 6px 0 var(--ambd);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ambd)}
+.btn.alt{background:var(--sky);box-shadow:6px 6px 0 #0a86b8}.btn.alt:hover{box-shadow:4px 4px 0 #0a86b8}
+.btn:active,.btn.alt:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ambd)}
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://codehand.github.io/">
-    <meta property="og:title" content="Codehand | Developer Portfolio">
-    <meta property="og:description" content="Experienced senior Golang engineer with over ten years of expertise in designing, building, and deploying scalable, efficient backend solutions. Proficient in microservices architecture, RESTful APIs, and cloud technologies.">
-    <!-- Link to a hosted image -->
-    <!-- <meta property="og:image" content=""> -->
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://codehand.github.io/">
-    <meta property="twitter:title" content="Codehand | Developer Portfolio">
-    <meta property="twitter:description" content="Experienced senior Golang engineer with over ten years of expertise in designing, building, and deploying scalable, efficient backend solutions. Proficient in microservices architecture, RESTful APIs, and cloud technologies.">
-    
-    <!--==================== UNICONS ====================-->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+/* hero: sky above, factory floor below */
+.sky{background:var(--sky);color:var(--ink);overflow:hidden;position:relative}
+.nav{display:flex;align-items:center;gap:clamp(16px,3vw,36px);padding-block:22px;font-weight:500}
+.nav a{text-decoration:none;padding-block:10px}
+.nav a:hover{text-decoration:underline}
+.nav .home{font-weight:700;font-size:1.25rem;margin-right:auto}
+.line{width:min(100%,1060px,165vh);margin-inline:auto;overflow:visible;margin-top:clamp(8px,1vw,20px)}
+.lead{background:var(--ink);padding-block:clamp(36px,5vw,72px) clamp(64px,8vw,120px)}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.lead p{font-size:1.25rem;line-height:1.5;color:#e4e0ff}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:20px 22px;margin-top:28px}
 
-    <!--==================== SWIPER CSS ====================-->
-    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+/* the line you can use */
+.try{background:var(--vio);padding-block:clamp(64px,9vw,128px) clamp(56px,8vw,112px);overflow:hidden}
+.try .intro{max-width:56ch;margin-top:18px;font-size:1.25rem;color:#eeeaff}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 0;border:0;padding:0;min-width:0}
+.pick{cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick span{display:block;height:100%;padding:18px 20px;background:var(--viod)}
+.pick b{display:block;font-size:1.3125rem;letter-spacing:-.02em}
+.pick small{display:block;font-size:1rem;color:#d3caff;margin-top:2px}
+.pick:hover span{background:#23157f}
+.pick input:checked+span{background:var(--wht);color:var(--ink)}
+.pick input:checked+span small{color:#4a4470}
+.pick input:focus-visible+span{outline:4px solid var(--amb);outline-offset:3px}
+.own{display:flex;gap:14px;margin-top:14px}
+.own label{flex:1;min-width:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.own input{width:100%;font:500 1.125rem/1.2 "Space Grotesk",sans-serif;color:var(--ink);background:var(--wht);border:0;border-radius:0;padding:18px 20px}
+.own input::placeholder{color:#6a6594}
+.run{scroll-margin-top:28px;position:relative;margin-top:clamp(48px,6vw,84px)}
+.stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:18px}
+.bay{position:relative;height:122px;margin-bottom:46px}
+.stations::before{content:"";position:absolute;left:-50vw;right:-50vw;top:122px;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--ink);animation:roll 1.6s linear infinite}
+@keyframes roll{to{background-position:70px 0,0 0}}
+.prop{position:absolute;bottom:0;right:0;width:min(100%,166px);height:auto;overflow:visible;opacity:.25;transition:opacity .2s}
+.on .prop{opacity:1;animation:hop .42s}
+@keyframes hop{40%{transform:translateY(-14px);animation-timing-function:ease-in}}
+.station h3{font-size:1.625rem;line-height:1.1}
+.station p{margin-top:8px;font-size:1.0625rem;line-height:1.42;color:#efeaff}
+.paw{position:absolute;width:52px;right:0;top:-14px;opacity:0;transform:scale(2.2)}
+.on .paw{opacity:1;transform:none;transition:transform .2s cubic-bezier(.7,0,1,.6) .5s,opacity .05s .5s}
+.runner{position:absolute;left:0;top:0;width:66px;transform:translate(-120px,60px);transition:transform .75s cubic-bezier(.5,0,.3,1)}
+.runner svg{width:100%;overflow:visible}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:clamp(36px,5vw,60px)}
+.after p{max-width:44ch;font-size:1.25rem;line-height:1.4}
 
-    <!--==================== CSS ====================-->
-    <link rel="stylesheet" href="./assets/css/styles.css">
-    <link rel="stylesheet" href="./assets/css/responsive.css">
+/* finished work, one colour each */
+.job{padding-block:clamp(56px,7vw,104px)}
+.job .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.job img{width:100%;height:auto}
+.job h3{font-size:clamp(2rem,3.8vw,3.25rem);line-height:1.02}
+.job dl{margin-top:26px;display:grid;gap:18px}
+.job dt{font-weight:700;font-size:1.0625rem}
+.job dd{font-size:1.125rem;line-height:1.48}
+.job .link{display:inline-block;margin-top:16px;padding-block:10px;font-weight:700}
+.workhead{padding-top:clamp(64px,9vw,128px)}
+.kanban{background:var(--ink)}.kanban dd{color:#d9d4f7}
+.tank{background:var(--grn);color:var(--ink)}
+.orchid{background:var(--pnk);color:var(--ink)}
+.flip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip .pic{order:2}
+.older{background:var(--ink);padding-block:clamp(52px,6vw,88px)}
+.older ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:26px}
+.older h3{font-size:1.75rem}
+.older b{display:block;font-size:1.1875rem}
+.older li{color:#d9d4f7;font-size:1.0625rem;line-height:1.5}
+.older b,.older a{color:var(--wht)}
 
-    <title>Mofy Portfolio</title>
+/* the tower */
+.jobs{background:var(--amb);color:var(--ink);padding-top:clamp(64px,9vw,128px);overflow:hidden}
+.jobs .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,5vw,76px)}
+.jobs .say{position:sticky;top:48px;align-self:start;padding-bottom:48px}
+.jobs .say p{margin-top:18px;font-size:1.1875rem;max-width:36ch}
+.tower{position:relative;background:var(--vio);padding:14px 14px 14px 104px;box-shadow:16px 16px 0 var(--viod);color:var(--wht)}
+.shaft{position:absolute;left:14px;top:14px;bottom:14px;width:78px;background:linear-gradient(var(--vio),var(--vio)) 50% 0/4px 100% no-repeat var(--ink)}
+.lift{position:absolute;left:4px;top:0;width:70px;height:82px;background:var(--sky);border:7px solid var(--wht);border-bottom-color:var(--grn);transition:transform .7s cubic-bezier(.5,0,.3,1);display:grid;align-items:end;justify-items:center}
+.lift svg{width:50px;overflow:visible}
+.floor+.floor{margin-top:10px}
+.floor{background:var(--ink);transition:background .25s}
+.floor.lit{background:#4630cf}
+.floor button{width:100%;min-height:82px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0 18px 0 20px}
+.floor button:hover{background:rgba(255,255,255,.07)}
+.who{align-self:center;padding-block:10px}
+.who b{display:block;font-size:clamp(1.375rem,2.3vw,1.75rem);line-height:1.1;letter-spacing:-.02em}
+.who span{font-size:1.0625rem;color:#e4deff}.who i{font-style:normal}.who i::before{content:", "}
+.room{width:150px;flex:none;height:auto;overflow:visible;opacity:.34;transition:opacity .25s}
+.lit .room{opacity:1;animation:hop .42s}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s;visibility:hidden}
+.more p{overflow:hidden;min-height:0;padding-inline:20px;font-size:1.125rem;line-height:1.45;max-width:58ch}
+.lit .more{grid-template-rows:1fr;visibility:visible}
+.lit .more p{padding-block:4px 20px}
+.ground{height:44px;background:var(--ink);margin-top:0}
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLXEWJM74K"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+/* close */
+.end{background:var(--sky);color:var(--ink)}
+.end .top{padding-block:clamp(64px,9vw,128px) 0}
+.end .mail{display:inline-block;font-weight:700;letter-spacing:-.03em;font-size:clamp(1.45rem,5vw,4rem);line-height:1.1;margin-top:28px;overflow-wrap:anywhere}
+.sit{width:92px;margin-top:clamp(40px,6vw,80px);margin-left:auto}
+.sit svg{width:100%;overflow:visible}
+.foot{background:var(--ink);color:var(--wht);padding-block:26px 34px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:4px 30px;font-weight:500}
+.foot span{margin-right:auto;padding-block:9px}
+.foot a{padding-block:9px}
 
-      gtag('config', 'G-LLXEWJM74K');
-    </script>
+
+.mv{animation:mv 4s infinite}@keyframes mv{0%,56%{transform:none;animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{transform:translateX(325px)}}
+.drop{animation:drop 4s infinite}@keyframes drop{0%{transform:translateY(-112px)}9%{transform:translateY(-112px);animation-timing-function:cubic-bezier(.6,0,1,.6)}22%{transform:none;animation-timing-function:ease-out}26%{transform:translateY(-9px);animation-timing-function:ease-in}31%,100%{transform:none}}
+.press{animation:press 4s infinite}@keyframes press{0%,14%{transform:none;animation-timing-function:cubic-bezier(.7,0,1,.5)}22%,28%{transform:translateY(38px)}42%,100%{transform:none}}
+.mark{animation:mark 4s infinite}@keyframes mark{0%,21.9%{opacity:0}22%,100%{opacity:1}}
+.scan{animation:scan 4s infinite}@keyframes scan{0%,6%{transform:translateX(-84px);opacity:0}7%{transform:translateX(-84px);opacity:1}28%{transform:translateX(84px)}49%{transform:translateX(-84px);opacity:1}50%,100%{transform:translateX(-84px);opacity:0}}
+.tread{animation:tread 4s infinite}@keyframes tread{0%,56%{transform:none;animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{transform:translateX(325px)}}
+.ok{animation:ok 4s infinite}@keyframes ok{0%,4%{opacity:.18}8%,60%{opacity:1}72%,100%{opacity:.18}}
+.busy{animation:busy 4s infinite}@keyframes busy{0%,4%{opacity:1}8%,60%{opacity:.25}72%,100%{opacity:1}}
+.tail{transform-origin:0 0;animation:tail 2.6s ease-in-out infinite alternate}@keyframes tail{0%,30%{transform:rotate(0)}100%{transform:rotate(-24deg)}}
+.eye{animation:eye 5.2s infinite}@keyframes eye{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.c0,.c1,.c2{animation:cyc 12s infinite step-end}.c1{animation-delay:-8s}.c2{animation-delay:-4s}@keyframes cyc{0%{opacity:1}33.333%,100%{opacity:0}}
+.c1,.c2{opacity:0}
+.puff{animation:puff 4s linear infinite;transform-origin:0 0}@keyframes puff{0%{transform:translate(0,26px) scale(.35)}100%{transform:translate(46px,-92px) scale(1.25)}}
+
+.bar{transform-origin:-17px 0;animation:bar 2.4s ease-in-out infinite}@keyframes bar{0%{transform:scaleX(.05)}75%,100%{transform:none}}
+.hoist{animation:hoist 1.2s ease-in-out infinite alternate}@keyframes hoist{0%,15%{transform:none}100%{transform:translateY(-16px)}}
+.prop .scan{animation:scan2 1.5s ease-in-out infinite alternate}@keyframes scan2{0%{transform:translateY(-34px)}100%{transform:translateY(36px)}}
+.steam{animation:steam 2.4s ease-in-out infinite alternate}@keyframes steam{0%{transform:translateX(-3px)}100%{transform:translateX(3px)}}
+.led{animation:led 1.1s steps(1) infinite}@keyframes led{0%{opacity:1}50%,100%{opacity:.25}}
+
+@media (max-width:1080px){.stations{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}
+.stations::before{display:none}
+.bay::after{content:"";position:absolute;left:-60vw;right:-60vw;top:100%;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--ink);z-index:0}}
+@media (max-width:860px){
+.lead .wrap,.job .wrap,.flip .wrap,.jobs .wrap{grid-template-columns:minmax(0,1fr)}
+.jobs .say{position:static;padding-bottom:0}
+.flip .pic{order:0}
+.older ul{grid-template-columns:minmax(0,1fr)}
+.picks{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (max-width:620px){
+body{font-size:1.0625rem}
+.nav{gap:18px;font-size:1rem}.nav .opt{display:none}
+.own{flex-direction:column}.own .btn{align-self:flex-start}
+.stations{grid-template-columns:minmax(0,1fr);row-gap:34px}
+.bay{margin-bottom:38px;height:112px}
+.prop{right:auto;left:84px;width:176px}
+.paw{right:auto;left:min(270px,calc(100% - 52px))}
+.nav a{padding-block:12px}.foot span{width:100%}
+.tower{padding:10px 10px 10px 62px;margin-right:12px;box-shadow:12px 12px 0 var(--viod)}.shaft{left:10px;top:10px;bottom:10px;width:46px}.lift{left:2px;width:42px;height:58px;border-width:4px}.lift svg{width:32px}
+.floor button{position:relative;padding-inline:14px}.room{position:absolute;right:8px;bottom:0;width:76px}
+.more p{padding-inline:14px}
+.who span{font-size:1rem;line-height:1.35;display:block}.who i{display:block}.who i::before{content:none!important}
+}
+@media (max-width:350px){.room{width:56px}.who span{font-size:.9375rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-    <!--==================== HEADER ====================-->
-    <header class="header" id="header">
-        <nav class="nav container">
-            <a href="#" class="nav__logo">Mofy</a>
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list grid">
-                    <li class="nav__item">
-                        <a href="#home" class="nav__link active-link">
-                            <i class="uil uil-estate nav__icon"></i> Home
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#about" class="nav__link">
-                            <i class="uil uil-user nav__icon"></i> About
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#skills" class="nav__link">
-                            <i class="uil uil-file-alt nav__icon"></i> Skills
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#projects" class="nav__link">
-                            <i class="uil uil-briefcase-alt nav__icon"></i> Projects
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#portfolio" class="nav__link">
-                            <i class="uil uil-scenery nav__icon"></i> Portfolio
-                        </a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#contact" class="nav__link">
-                            <i class="uil uil-message nav__icon"></i> ContactMe
-                        </a>
-                    </li>
-                </ul>
-                <i class="uil uil-times nav__close" id="nav-close"></i>
-            </div>
-            <div class="nav__btns">
-
-                <!-- theme change button  -->
-                <i class="uil uil-moon change-theme" id="theme-button"></i>
-
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class="uil uil-apps"></i>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!--==================== MAIN ====================-->
-    <main class="main">
-        <!--==================== HOME ====================-->
-        <section class="home section" id="home">
-            <div class="home__container container grid">
-                <div class="home__content grid">
-                    <div class="home__social">
-                        <a href="https://www.linkedin.com/in/tam-nguyen-b566b5129" aria-label="home__social-icon" target="_blank"
-                            class="home__social-icon">
-                            <i class="uil uil-linkedin-alt"></i>
-                        </a>
-                        <a href="https://next1million.xyz/" aria-label="home__social-icon" target="_blank"
-                            class="home__social-icon">
-                            <i class="uil uil-dribbble"></i>
-                        </a>
-                        <a href="https://github.com/codehand/codehand" aria-label="home__social-icon" target="_blank"
-                            class="home__social-icon">
-                            <i class="uil uil-github-alt"></i>
-                        </a>
-                    </div>
-                    <div class="home__img">
-                        <svg class="home__blob" viewbox="0 0 200 187" xmlns="http://www.w3.org/2000/svg"
-                            xmlns:xlink="http://www.w3.org/1999/xlink">
-                            <mask id="mask0" mask-type="alpha">
-                                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
-                                    130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
-                                    97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 
-                                    0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                            </mask>
-                            <g mask="url(#mask0)">
-                                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
-                                    165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
-                                    129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
-                                    -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                                <image class="home__blob-img" x="12" y="-5" href="./assets/img/m2.png" />
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="home__data">
-                        <h1 class="home__title">Hi, I'am Mofy</h1>
-                        <h3 class="home__subtitle">Senior Software Engineer</h3>
-                        <p class="home__discription">Experienced senior Golang engineer with over ten years of expertise in designing, building, and deploying scalable, efficient backend solutions.</p>
-                        <a href="#contact" class="button button--flex">
-                            Contact Me<i class="uil uil-message button__icon"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="home__scroll">
-                    <a href="#about" class="home__scroll-button button--flex">
-                        <i class="uil uil-mouse-alt home__scroll-mouse"></i>
-                        <span class="home__scroll-name">Scroll down</span>
-                        <i class="uil uil-arrow-down"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== ABOUT ====================-->
-        <section class="about section" id="about">
-            <h2 class="section__title">About Me</h2>
-            <span class="section__subtitle">My introduction</span>
-            <div class="about__container container grid">
-                <img src="./assets/img/u2.png" alt="about" class="about__img">
-                <div class="about__data">
-                    <p class="about__description">
-                        Web developer, with extensive knowledge and years of experience, working in web technologies and
-                        Ui / Ux design, delivering quality work.
-                    </p>
-                    <div class="about__info">
-                        <div>
-                            <span class="about__info-title">11+</span>
-                            <span class="about__info-name">Years <br> experience</span>
-                        </div>
-                        <div>
-                            <span class="about__info-title">10+</span>
-                            <span class="about__info-name">Completed <br> project</span>
-                        </div>
-                        <div>
-                            <span class="about__info-title">05+</span>
-                            <span class="about__info-name">Companies <br> worked</span>
-                        </div>
-                    </div>
-                    <div class="about__buttons">
-                        <a href="/assets/pdf/Mofy.pdf" download class="button button--flex">
-                            Download CV<i class="uil uil-download-alt button__icon"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== SKILLS ====================-->
-        <section class="skills section" id="skills">
-            <h2 class="section__title">Skills</h2>
-            <span class="section__subtitle">My technical level</span>
-            <div class="skills__container container grid">
-                <!--==================== SKILLS 1 ====================-->
-                <div class="skills__content skills__open">
-                    <div class="skills__header">
-                        <i class="uil uil-brackets-curly skills__icon"></i>
-                        <div>
-                            <h1 class="skills__title">Frontend Developer</h1>
-                            <span class="skills__subtitle">More than 8 years</span>
-                        </div>
-                        <i class="uil uil-angle-down skills__arrow"></i>
-                    </div>
-                    <div class="skills__list grid">
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">Reactjs</h3>
-                                <span class="skills__number">70%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__react"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">Nextjs</h3>
-                                <span class="skills__number">90%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__nextjs"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">Flutter</h3>
-                                <span class="skills__number">60%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__flutter"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">Vuejs</h3>
-                                <span class="skills__number">85%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__vuejs"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--==================== SKILLS 2 ====================-->
-                <div class="skills__content skills__close">
-                    <div class="skills__header">
-                        <i class="uil uil-server-network skills__icon"></i>
-                        <div>
-                            <h1 class="skills__title">Backend Developer</h1>
-                            <span class="skills__subtitle">More than 10 years</span>
-                        </div>
-                        <i class="uil uil-angle-down skills__arrow"></i>
-                    </div>
-                    <div class="skills__list grid">
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">GOLANG</h3>
-                                <span class="skills__number">99%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__golang"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">NODE JS</h3>
-                                <span class="skills__number">70%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__node"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">KUBERNETES</h3>
-                                <span class="skills__number">80%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__kubernetes"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">DOCKER</h3>
-                                <span class="skills__number">90%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__python"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--==================== SKILLS 3 ====================-->
-                <div class="skills__content skills__close">
-                    <div class="skills__header">
-                        <i class="uil uil-swatchbook skills__icon"></i>
-                        <div>
-                            <h1 class="skills__title">Soft Skills</h1>
-                            <span class="skills__subtitle">More than 8 years</span>
-                        </div>
-                        <i class="uil uil-angle-down skills__arrow"></i>
-                    </div>
-                    <div class="skills__list grid">
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">LEADERSHIP</h3>
-                                <span class="skills__number">5+ years</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__figma"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">ENGLISH</h3>
-                                <span class="skills__number">Intermediate</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__english"></span>
-                            </div>
-                        </div>
-
-                        <div class="skills__data">
-                            <div class="skills__titles">
-                                <h3 class="skills__name">FULLSTACK</h3>
-                                <span class="skills__number">90%</span>
-                            </div>
-                            <div class="skills__bar">
-                                <span class="skills__percentage skills__fullstack"></span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== QUALIFICATION ====================-->
-        <section class="qualification section">
-            <h2 class="section__title">Qualification</h2>
-            <span class="section__subtitle">My personal journey</span>
-
-            <div class="qualification__container container">
-                <div class="qualification__tabs">
-                    <div class="qualification__button button--flex qualification__active" data-target="#work">
-                        <i class="uil uil-briefcase-alt qualification__icon"></i>
-                        Work
-                    </div>
-                    <div class="qualification__button button--flex" data-target="#education">
-                        <i class="uil uil-graduation-cap qualification__icon"></i>
-                        Education
-                    </div>
-                </div>
-
-                <div class="qualification__sections">
-
-                    <!--==================== QUALIFICATION CONTENT 1 ====================-->
-                    <div class="qualification__content qualification__active" data-content id="work">
-                        <!--==================== QUALIFICATION 1 ====================-->
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title">Senior Backend Engineer</h3>
-                                <span class="qualification__subtitle">Sky Mavis - VietNam</span>
-                                <div class="qualification__calender">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2023 - 2024
-                                </div>
-                            </div>
-
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                        </div>
-                        <!--==================== QUALIFICATION 2 ====================-->
-                        <div class="qualification__data">
-                            <div></div>
-
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-
-                            <div>
-                                <h3 class="qualification__title">Senior Software Engineer</h3>
-                                <span class="qualification__subtitle">Buymed - VietNam</span>
-                                <div class="qualification__calender">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2020 - 2023
-                                </div>
-                            </div>
-
-
-                        </div>
-                        <!--==================== QUALIFICATION 3 ====================-->
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title">Senior Software Engineer</h3>
-                                <span class="qualification__subtitle">Techub IO - VietNam</span>
-                                <div class="qualification__calender">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2019 - 2020
-                                </div>
-                            </div>
-
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-                        </div>
-                        <!--==================== QUALIFICATION 4 ====================-->
-                        <div class="qualification__data">
-                            <div></div>
-
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-
-                            <div>
-                                <h3 class="qualification__title">Senior Software Engineer</h3>
-                                <span class="qualification__subtitle">Giao Hang Nhanh - VietNam</span>
-                                <div class="qualification__calender">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2017 - 2019
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="qualification__data">
-                            
-                            <div>
-                                <h3 class="qualification__title">Ruby on Rails Developer</h3>
-                                <span class="qualification__subtitle">Trycz - VietNam</span>
-                                <div class="qualification__calender">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2016 - 2017
-                                </div>
-                            </div>
-
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <span class="qualification__line"></span>
-                            </div>
-
-                        </div>
-
-                        <div class="qualification__data">
-                            <div></div>
-
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <!-- <span class="qualification__line"></span> -->
-                            </div>
-
-                            <div>
-                                <h3 class="qualification__title">Java Web Developer</h3>
-                                <span class="qualification__subtitle">Meme Media - VietNam</span>
-                                <div class="qualification__calender">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2014 - 2016
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="qualification__sections">
-
-                    <!--==================== QUALIFICATION CONTENT 2 ====================-->
-                    <div class="qualification__content" data-content id="education">
-                        <!--==================== QUALIFICATION 1 ====================-->
-                        <div class="qualification__data">
-                            <div>
-                                <h3 class="qualification__title">Student</h3>
-                                <span class="qualification__subtitle">HCM University of Science - VietNam</span>
-                                <div class="qualification__calender">
-                                    <i class="uil uil-calendar-alt"></i>
-                                    2011 - 2015
-                                </div>
-                            </div>
-
-                            <div>
-                                <span class="qualification__rounder"></span>
-                                <!-- <span class="qualification__line"></span> -->
-                            </div>
-                        </div>
-                        
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!--==================== SERVICES ====================-->
-        <section class="services section" id="projects">
-            <h2 class="section__title">Personal Projects</h2>
-            <span class="section__subtitle">What i offer</span>
-            <div class="services__container container grid">
-                <!--==================== SERVICES 1 ====================-->
-                <div class="services__content">
-                    <div>
-                        <img src="./assets/img/go_next.png" height="120" alt="Go Next" class="portfolio__img" style="
-    padding: 5px 5px 5px 5px;height: 120px !important;">
-                        <h3 class="services__title">Simple <br> Blog</h3>
-                    </div>
-
-                    <span class="button button--flex button--small button--link services__button">
-                        View More
-                        <i class="uil uil-arrow-right button__icon"></i>
-                    </span>
-
-                    <div class="services__modal">
-                        <div class="services__modal-content">
-                            <h4 class="services__modal-title">Simple <br> Blog</h4>
-                            <i class="uil uil-times services__modal-close"></i>
-
-                            <ul class="services__modal-services grid">
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>- Website for posting news or sharing insights about Golang, interview experiences, and project management.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Optimized static website under 100kb using Gin server.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>I create ux element interactions.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Frontend developed using Vue.js and JavaScript.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-link-h services__modal-icon"></i>
-                                    <a href="https://next1million.xyz/projects">Visit next1million.xyz</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!--==================== SERVICES 2 ====================-->
-                <div class="services__content">
-                    <div>
-                        <img src="./assets/img/daily.png" height="120" alt="Go Next" class="portfolio__img" style="
-    padding: 5px 5px 5px 5px;height: 120px !important;">
-                        <h3 class="services__title">Daily <br> Pharmacie</h3>
-                    </div>
-
-                    <span class="button button--flex button--small button--link services__button">
-                        View More
-                        <i class="uil uil-arrow-right button__icon"></i>
-                    </span>
-
-                    <div class="services__modal">
-                        <div class="services__modal-content">
-                            <h4 class="services__modal-title">Daily <br> Pharmacie</h4>
-                            <i class="uil uil-times services__modal-close"></i>
-
-                            <ul class="services__modal-services grid">
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>A product to support the management and sale of pharmaceuticals and medicines.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Scaled into two levels: Small business scale, such as shops or individual B2C sellers. Upgraded scale to a pharmaceutical trading platform B2B.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Product prices are automatically calculated based on desired conditions with multi-tiered discounts.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Remote health care services or home booking available.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Built using a microservice architecture, leveraging Golang & Docker for process optimization and performance enhancement.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Interface optimized for SEO using Nextjs.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Utilizes PostgreSQL database and ORM builder.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Dynamic gateway, API-based authentication, resource management, scalable according to traffic.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-link-h services__modal-icon"></i>
-                                    <a href="http://dailypharmacie.tech/">Visit dailypharmacie.tech</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!--==================== SERVICES 3 ====================-->
-                <div class="services__content">
-                    <div>
-                        <img src="./assets/img/tkg_cover.png" height="120" alt="Go Next" class="portfolio__img" style="
-    padding: 5px 5px 5px 5px;height: 120px !important;">
-                        <h3 class="services__title">TKG <br> Martketplace</h3>
-                    </div>
-
-                    <span class="button button--flex button--small button--link services__button">
-                        View More
-                        <i class="uil uil-arrow-right button__icon"></i>
-                    </span>
-
-                    <div class="services__modal">
-                        <div class="services__modal-content">
-                            <h4 class="services__modal-title">TKG <br> Martketplace</h4>
-                            <i class="uil uil-times services__modal-close"></i>
-
-                            <ul class="services__modal-services grid">
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Website for managing and selling personal shopping items, pre-owned items of value such as footwear, clothing, jewelry, or collectibles.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Products sourced from various large brands across different regions such as US, UK, CN, Singapore, etc.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Backend built on microservice architecture incorporating GRPC Golang, Docker, and Kubernetes.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Utilizes Zinc for search functionality.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-check-circle services__modal-icon"></i>
-                                    <p>Frontend supports web desktop, iOS, and Android apps.</p>
-                                </li>
-                                <li class="services__modal-service">
-                                    <i class="uil uil-link-h services__modal-icon"></i>
-                                    <a href="http://tkg.next1million.com">Visit tkg.next1million.com</p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== PORTFOLIO ====================-->
-        <section class="portfolio section" id="portfolio">
-            <h2 class="section__title">Portfolio</h2>
-            <span class="section__subtitle">Most recent work</span>
-
-            <div class="portfolio__container container swiper-container">
-                <div class="swiper-wrapper">
-                    <!--==================== PORTFOLIO 1 ====================-->
-                    <div class="portfolio__content grid swiper-slide">
-                        <img src="./assets/img/portfolio1.jpg" alt="portfolio image 1" class="portfolio__img">
-                        <div class="portfolio__data">
-                            <h3 class="portfolio__title">Mofy Portfolio</h3>
-                            <p class="portfolio__description">Unleashing the Power of Go: How a Senior Engineer Can Build Anything with Golang.</p>
-                            <a href="https://codehand.github.io/" class="button button--flex button--small portfolio__button">
-                                Demo
-                                <i class="uil uil-arrow-right button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                    
-                </div>
-
-                <div class="swiper-button-next">
-                    <i class="uil uil-angle-right-b swiper-portfolio-icon"></i>
-                </div>
-                <div class="swiper-button-prev">
-                    <i class="uil uil-angle-left-b swiper-portfolio-icon"></i>
-                </div>
-                <div class="swiper-pagination"></div>
-
-            </div>
-        </section>
-
-        <!--==================== PROJECT IN MIND ====================-->
-        <section class="project section">
-            <div class="project__bg">
-                <div class="project__container container grid">
-                    <div class="project__data">
-                        <h2 class="project__title">You have a new project</h2>
-                        <p class="project__description">Contact me now and start your project.</p>
-                        <a href="#contact" class="button button--flex button--white">
-                            Contact Me
-                            <i class="uil uil-message project__icon button__icon"></i>
-                        </a>
-                    </div>
-                    <img src="./assets/img/u2.png" alt="project image" class="project__img">
-                </div>
-            </div>
-        </section>
-
-        
-
-        <!--==================== CONTACT ME ====================-->
-        <section class="contact section" id="contact">
-            <h2 class="section__title">Contact Me</h2>
-            <span class="section__subtitle">Get in touch</span>
-
-            <div class="contact__container container grid">
-                <div>
-                    <div class="contact__information">
-                        <i class="uil uil-phone contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title">Call Me</h3>
-                            <span class="contact__subtitle">034-414-3456</span>
-                        </div>
-                    </div>
-                    <div class="contact__information">
-                        <i class="uil uil-envelope contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title">Email</h3>
-                            <span class="contact__subtitle">tamthanh770@gmail.com</span>
-                        </div>
-                    </div>
-                    <div class="contact__information">
-                        <i class="uil uil-map-marker contact__icon"></i>
-                        <div>
-                            <h3 class="contact__title">Location</h3>
-                            <span class="contact__subtitle">Ho Chi Minh City</span>
-                        </div>
-                    </div>
-                </div>
-
-                <form class="contact__form grid">
-                    <div class="contact__inputs grid">
-                        <div class="contact__content">
-                            <label for="" class="contact__label">Name</label>
-                            <input type="text" class="contact__input">
-                        </div>
-                        <div class="contact__content">
-                            <label for="" class="contact__label">Email</label>
-                            <input type="email" class="contact__input">
-                        </div>
-                        <div class="contact__content">
-                            <label for="" class="contact__label">Project</label>
-                            <input type="text" class="contact__input">
-                        </div>
-                        <div class="contact__content">
-                            <label for="" class="contact__label">Message</label>
-                            <textarea name="" cols="0" rows="7" class="contact__input"></textarea>
-                        </div>
-                        <div>
-                            <a href="#" class="button button--flex">
-                                Send Message
-                                <i class="uil uil-message button__icon"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <button type="submit" style="display:none">Submit</button>
-                </form>
-
-            </div>
-        </section>
-    </main>
-
-    <!--==================== FOOTER ====================-->
-    <footer class="footer">
-        <div class="footer__bg">
-            <div class="footer__container container grid">
-                <div>
-                    <h1 class="footer__title">Mofy</h1>
-                    <span class="footer__subtitle">Golang developer</span>
-                </div>
-                <ul class="footer__links">
-                    <li>
-                        <a href="#projects" class="footer__link">Projects</a>
-                    </li>
-                    <li>
-                        <a href="#portfolio" class="footer__link">Portfolio</a>
-                    </li>
-                    <li>
-                        <a href="#contact" class="footer__link">Contact</a>
-                    </li>
-                </ul>
-                
-            </div>
-        </div>
-    </footer>
-
-    <!--==================== SCROLL TOP ====================-->
-    <a href="#" aria-label="scroll-up" class="scrollup" id="scroll-up">
-        <i class="uil uil-arrow-up scrollup__icon"></i>
-    </a>
-
-    <!--==================== SWIPER JS ====================-->
-    <script src="./assets/js/swiper-bundle.min.js"></script>
-
-    <!--==================== MAIN JS ====================-->
-    <script src="./assets/js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sky">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="home" href="#main">Mofy</a>
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a class="opt" href="#jobs">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <svg class="line" viewBox="0 -44 1280 530" role="img" aria-label="The letters M, O, F and Y as machines on one production line. M drops a crate, O scans it, F stamps it, Y lights up green."><defs><clipPath id="h"><path d="M528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z"/></clipPath><clipPath id="b"><rect x="150" y="384" width="4200" height="38"/></clipPath><clipPath id="m"><rect x="188" y="286" width="4200" height="300"/></clipPath></defs>
+<circle cx="86" cy="62" r="20" fill="#ffffff" class="puff" style="animation-delay:-0s;transform-origin:86px 62px"/><circle cx="86" cy="62" r="20" fill="#ffffff" class="puff" style="animation-delay:-1.33s;transform-origin:86px 62px"/><circle cx="86" cy="62" r="20" fill="#ffffff" class="puff" style="animation-delay:-2.66s;transform-origin:86px 62px"/><rect x="68" y="58" width="36" height="30" fill="#2a1a94"/><rect x="-3000" y="470" width="8000" height="60" fill="#0c0a33"/>
+<path d="M134 196L188 286H242L296 196V476H134Z" fill="#0c0a33"/><rect x="150" y="384" width="4200" height="38" fill="#0c0a33"/><g clip-path="url(#b)"><g class="tread"><rect x="-350" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-285" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-220" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-155" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-90" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="-25" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="40" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="105" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="170" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="235" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="300" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="365" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="430" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="495" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="560" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="625" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="690" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="755" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="820" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="885" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="950" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1015" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1080" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1145" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1210" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1275" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1340" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1405" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1470" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1535" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1600" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1665" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1730" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1795" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1860" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1925" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="1990" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2055" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2120" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2185" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2250" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2315" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2380" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2445" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2510" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2575" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2640" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2705" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2770" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2835" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2900" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="2965" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3030" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3095" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3160" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3225" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3290" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3355" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3420" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3485" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3550" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3615" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3680" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3745" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3810" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3875" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="3940" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="4005" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="4070" y="384" width="30" height="6" fill="#ffbc5e"/><rect x="4135" y="384" width="30" height="6" fill="#ffbc5e"/></g><circle cx="170" cy="403" r="8" fill="#16d5ff"/><circle cx="220" cy="403" r="8" fill="#16d5ff"/><circle cx="270" cy="403" r="8" fill="#16d5ff"/><circle cx="320" cy="403" r="8" fill="#16d5ff"/><circle cx="370" cy="403" r="8" fill="#16d5ff"/><circle cx="420" cy="403" r="8" fill="#16d5ff"/><circle cx="470" cy="403" r="8" fill="#16d5ff"/><circle cx="520" cy="403" r="8" fill="#16d5ff"/><circle cx="570" cy="403" r="8" fill="#16d5ff"/><circle cx="620" cy="403" r="8" fill="#16d5ff"/><circle cx="670" cy="403" r="8" fill="#16d5ff"/><circle cx="720" cy="403" r="8" fill="#16d5ff"/><circle cx="770" cy="403" r="8" fill="#16d5ff"/><circle cx="820" cy="403" r="8" fill="#16d5ff"/><circle cx="870" cy="403" r="8" fill="#16d5ff"/><circle cx="920" cy="403" r="8" fill="#16d5ff"/><circle cx="970" cy="403" r="8" fill="#16d5ff"/><circle cx="1020" cy="403" r="8" fill="#16d5ff"/><circle cx="1070" cy="403" r="8" fill="#16d5ff"/><circle cx="1120" cy="403" r="8" fill="#16d5ff"/><circle cx="1170" cy="403" r="8" fill="#16d5ff"/><circle cx="1220" cy="403" r="8" fill="#16d5ff"/><circle cx="1270" cy="403" r="8" fill="#16d5ff"/><circle cx="1320" cy="403" r="8" fill="#16d5ff"/><circle cx="1370" cy="403" r="8" fill="#16d5ff"/><circle cx="1420" cy="403" r="8" fill="#16d5ff"/><circle cx="1470" cy="403" r="8" fill="#16d5ff"/><circle cx="1520" cy="403" r="8" fill="#16d5ff"/><circle cx="1570" cy="403" r="8" fill="#16d5ff"/><circle cx="1620" cy="403" r="8" fill="#16d5ff"/><circle cx="1670" cy="403" r="8" fill="#16d5ff"/><circle cx="1720" cy="403" r="8" fill="#16d5ff"/><circle cx="1770" cy="403" r="8" fill="#16d5ff"/><circle cx="1820" cy="403" r="8" fill="#16d5ff"/><circle cx="1870" cy="403" r="8" fill="#16d5ff"/><circle cx="1920" cy="403" r="8" fill="#16d5ff"/><circle cx="1970" cy="403" r="8" fill="#16d5ff"/><circle cx="2020" cy="403" r="8" fill="#16d5ff"/><circle cx="2070" cy="403" r="8" fill="#16d5ff"/><circle cx="2120" cy="403" r="8" fill="#16d5ff"/><circle cx="2170" cy="403" r="8" fill="#16d5ff"/><circle cx="2220" cy="403" r="8" fill="#16d5ff"/><circle cx="2270" cy="403" r="8" fill="#16d5ff"/><circle cx="2320" cy="403" r="8" fill="#16d5ff"/><circle cx="2370" cy="403" r="8" fill="#16d5ff"/><circle cx="2420" cy="403" r="8" fill="#16d5ff"/><circle cx="2470" cy="403" r="8" fill="#16d5ff"/><circle cx="2520" cy="403" r="8" fill="#16d5ff"/><circle cx="2570" cy="403" r="8" fill="#16d5ff"/><circle cx="2620" cy="403" r="8" fill="#16d5ff"/><circle cx="2670" cy="403" r="8" fill="#16d5ff"/><circle cx="2720" cy="403" r="8" fill="#16d5ff"/><circle cx="2770" cy="403" r="8" fill="#16d5ff"/><circle cx="2820" cy="403" r="8" fill="#16d5ff"/><circle cx="2870" cy="403" r="8" fill="#16d5ff"/><circle cx="2920" cy="403" r="8" fill="#16d5ff"/><circle cx="2970" cy="403" r="8" fill="#16d5ff"/><circle cx="3020" cy="403" r="8" fill="#16d5ff"/><circle cx="3070" cy="403" r="8" fill="#16d5ff"/><circle cx="3120" cy="403" r="8" fill="#16d5ff"/><circle cx="3170" cy="403" r="8" fill="#16d5ff"/><circle cx="3220" cy="403" r="8" fill="#16d5ff"/><circle cx="3270" cy="403" r="8" fill="#16d5ff"/><circle cx="3320" cy="403" r="8" fill="#16d5ff"/><circle cx="3370" cy="403" r="8" fill="#16d5ff"/><circle cx="3420" cy="403" r="8" fill="#16d5ff"/><circle cx="3470" cy="403" r="8" fill="#16d5ff"/><circle cx="3520" cy="403" r="8" fill="#16d5ff"/><circle cx="3570" cy="403" r="8" fill="#16d5ff"/><circle cx="3620" cy="403" r="8" fill="#16d5ff"/><circle cx="3670" cy="403" r="8" fill="#16d5ff"/><circle cx="3720" cy="403" r="8" fill="#16d5ff"/><circle cx="3770" cy="403" r="8" fill="#16d5ff"/><circle cx="3820" cy="403" r="8" fill="#16d5ff"/><circle cx="3870" cy="403" r="8" fill="#16d5ff"/><circle cx="3920" cy="403" r="8" fill="#16d5ff"/><circle cx="3970" cy="403" r="8" fill="#16d5ff"/><circle cx="4020" cy="403" r="8" fill="#16d5ff"/><circle cx="4070" cy="403" r="8" fill="#16d5ff"/><circle cx="4120" cy="403" r="8" fill="#16d5ff"/><circle cx="4170" cy="403" r="8" fill="#16d5ff"/></g><g clip-path="url(#m)"><g class="mv"><g class="drop"><rect x="176.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="176.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="176.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="208" y="306" width="14" height="27" fill="#ffffff"/></g></g><g class="mv"><rect x="501.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="501.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="501.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="533" y="306" width="14" height="27" fill="#ffffff"/></g><g class="mv"><rect x="826.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="826.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="826.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="858" y="306" width="14" height="27" fill="#ffffff"/><g class="mark"><circle cx="865" cy="354" r="17" fill="#2fd06b"/><path d="M857 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="1151.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="1151.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="1151.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="1183" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="1190" cy="354" r="17" fill="#2fd06b"/><path d="M1182 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="1476.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="1476.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="1476.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="1508" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="1515" cy="354" r="17" fill="#2fd06b"/><path d="M1507 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="1801.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="1801.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="1801.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="1833" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="1840" cy="354" r="17" fill="#2fd06b"/><path d="M1832 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="2126.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="2126.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="2126.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="2158" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="2165" cy="354" r="17" fill="#2fd06b"/><path d="M2157 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="2451.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="2451.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="2451.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="2483" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="2490" cy="354" r="17" fill="#2fd06b"/><path d="M2482 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="2776.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="2776.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="2776.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="2808" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="2815" cy="354" r="17" fill="#2fd06b"/><path d="M2807 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="3101.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="3101.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="3101.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="3133" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="3140" cy="354" r="17" fill="#2fd06b"/><path d="M3132 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="3426.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="3426.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="3426.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="3458" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="3465" cy="354" r="17" fill="#2fd06b"/><path d="M3457 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g><g class="mv"><rect x="3751.0" y="306" width="78" height="78" fill="#ffbc5e"/><rect x="3751.0" y="306" width="78" height="15" fill="#e08a1e"/><rect x="3751.0" y="375" width="78" height="9" fill="#e08a1e"/><rect x="3783" y="306" width="14" height="27" fill="#ffffff"/><g><circle cx="3790" cy="354" r="17" fill="#2fd06b"/><path d="M3782 354l6 6 11-12" fill="none" stroke="#0c0a33" stroke-width="5"/></g></g></g>
+<g fill="#2a1a94"><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(1 1)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(2 2)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(3 3)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(4 4)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(5 5)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(6 6)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(7 7)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(8 8)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(9 9)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(10 10)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(11 11)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(12 12)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(13 13)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(14 14)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(15 15)"/><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" transform="translate(16 16)"/></g><path d="M60 470V84H136L215 214L294 84H370V470H296V196L242 286H188L134 196V470Z" fill="#5b3ff0"/><rect x="88" y="250" width="18" height="26" fill="#ffbc5e"/><rect x="88" y="296" width="18" height="26" fill="#ffbc5e"/><rect x="88" y="342" width="18" height="26" fill="#ffbc5e"/><rect x="324" y="250" width="18" height="26" fill="#ffbc5e"/><rect x="324" y="296" width="18" height="26" fill="#ffbc5e"/><rect x="324" y="342" width="18" height="26" fill="#ffbc5e"/>
+<path d="M528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" fill="#0c0a33"/><g clip-path="url(#h)"><rect x="400" y="384" width="300" height="60" fill="#16d5ff" fill-opacity=".35"/><g class="mv"><rect x="179.0" y="309" width="72" height="72" fill="#16d5ff" fill-opacity=".16" stroke="#16d5ff" stroke-width="5"/><g class="c1"><g fill="#16d5ff"><rect x="210" y="319.0" width="10" height="12" transform="rotate(0 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(45 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(90 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(135 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(180 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(225 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(270 215 345.0)"/><rect x="210" y="319.0" width="10" height="12" transform="rotate(315 215 345.0)"/></g><circle cx="215" cy="345.0" r="13" fill="none" stroke="#16d5ff" stroke-width="10"/></g><g class="c2"><g fill="none" stroke="#16d5ff" stroke-width="5"><ellipse cx="215" cy="328.0" rx="21" ry="8"/><path d="M194 328.0v34a21 8 0 0 0 42 0v-34M194 345.0a21 8 0 0 0 42 0"/></g></g><g class="c0"><g fill="none" stroke="#16d5ff" stroke-width="6"><path d="M206 322.0q-10 0-10 11v4q0 8-8 8q8 0 8 8v4q0 11 10 11M224 322.0q10 0 10 11v4q0 8 8 8q-8 0-8 8v4q0 11-10 11"/></g></g></g><g class="mv"><rect x="504.0" y="309" width="72" height="72" fill="#16d5ff" fill-opacity=".16" stroke="#16d5ff" stroke-width="5"/><g class="c0"><g fill="#16d5ff"><rect x="535" y="319.0" width="10" height="12" transform="rotate(0 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(45 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(90 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(135 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(180 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(225 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(270 540 345.0)"/><rect x="535" y="319.0" width="10" height="12" transform="rotate(315 540 345.0)"/></g><circle cx="540" cy="345.0" r="13" fill="none" stroke="#16d5ff" stroke-width="10"/></g><g class="c1"><g fill="none" stroke="#16d5ff" stroke-width="5"><ellipse cx="540" cy="328.0" rx="21" ry="8"/><path d="M519 328.0v34a21 8 0 0 0 42 0v-34M519 345.0a21 8 0 0 0 42 0"/></g></g><g class="c2"><g fill="none" stroke="#16d5ff" stroke-width="6"><path d="M531 322.0q-10 0-10 11v4q0 8-8 8q8 0 8 8v4q0 11 10 11M549 322.0q10 0 10 11v4q0 8 8 8q-8 0-8 8v4q0 11-10 11"/></g></g></g><rect class="scan" x="536" y="150" width="8" height="260" fill="#ffffff"/></g>
+<g fill="#2a1a94" fill-rule="evenodd"><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(1 1)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(2 2)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(3 3)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(4 4)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(5 5)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(6 6)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(7 7)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(8 8)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(9 9)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(10 10)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(11 11)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(12 12)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(13 13)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(14 14)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(15 15)"/><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" transform="translate(16 16)"/></g><path d="M520 84H560A120 120 0 0 1 680 204V350A120 120 0 0 1 560 470H520A120 120 0 0 1 400 350V204A120 120 0 0 1 520 84ZM528 150H552A58 58 0 0 1 610 208V352A58 58 0 0 1 552 410H528A58 58 0 0 1 470 352V208A58 58 0 0 1 528 150Z" fill="#5b3ff0" fill-rule="evenodd"/><g transform="translate(540 84)"><g transform="translate(34 -8)"><path class="tail" d="M0 0q34 4 40-24" fill="none" stroke="#0c0a33" stroke-width="11" stroke-linecap="round"/></g>
+<path d="M-40 2q-4-34 24-40q30-6 48 14q12 14 8 26z" fill="#0c0a33"/><path d="M-52-34l-2-32 17 12h16l17-12-2 32q-4 18-23 18t-23-18z" fill="#0c0a33"/>
+<g class="eye" style="transform-origin:-29px -36px"><circle cx="-38" cy="-36" r="4.5" fill="#ffbc5e"/><circle cx="-20" cy="-36" r="4.5" fill="#ffbc5e"/></g></g>
+<g class="press"><rect x="857" y="232" width="16" height="30" fill="#0c0a33"/><rect x="833" y="256" width="64" height="16" fill="#0c0a33"/><rect x="841" y="272" width="48" height="8" fill="#2fd06b"/></g><g fill="#2a1a94"><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(1 1)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(2 2)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(3 3)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(4 4)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(5 5)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(6 6)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(7 7)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(8 8)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(9 9)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(10 10)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(11 11)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(12 12)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(13 13)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(14 14)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(15 15)"/><path d="M712 84H922V152H786V192H908V246H786V470H712Z" transform="translate(16 16)"/></g><path d="M712 84H922V152H786V192H908V246H786V470H712Z" fill="#5b3ff0"/><g fill="#2a1a94"><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(1 1)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(2 2)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(3 3)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(4 4)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(5 5)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(6 6)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(7 7)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(8 8)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(9 9)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(10 10)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(11 11)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(12 12)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(13 13)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(14 14)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(15 15)"/><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" transform="translate(16 16)"/></g><path d="M958 84H1042L1086 186L1130 84H1214L1123 278V470H1049V278Z" fill="#5b3ff0"/>
+<circle cx="1000" cy="84" r="24" fill="#0c0a33"/><circle cx="1172" cy="84" r="24" fill="#0c0a33"/><circle class="busy" cx="1000" cy="84" r="15" fill="#ffbc5e"/><circle class="ok" cx="1172" cy="84" r="15" fill="#2fd06b"/></svg>
+</header>
+
+<main id="main">
+<section class="lead">
+  <div class="wrap">
+    <h1>I take business problems from PRD to release.</h1>
+    <div>
+      <p>I am Mofy, a business builder in Ho Chi Minh City. AI agents do the building. I write the brief, hold the gates and sign off the release.</p>
+      <div class="go"><a class="btn" href="#process">Try it with your problem</a><a class="btn alt" href="./pages/mission.html">Agent console</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="process">
+  <div class="wrap">
+    <h2>Put a problem on the line</h2>
+    <p class="intro">Pick the one closest to yours, or describe it, and follow it through the six steps I use.</p>
+    <form id="form">
+      <fieldset class="picks"><legend class="vh">What kind of problem is it?</legend><label class="pick"><input type="radio" name="case" value="process"><span><b>A slow manual process</b><small>Something is copied, checked or chased by hand</small></span></label><label class="pick"><input type="radio" name="case" value="idea" checked><span><b>A product idea</b><small>You want it real, and small enough to test</small></span></label><label class="pick"><input type="radio" name="case" value="system"><span><b>An ageing system</b><small>It works, but every change is slow or risky</small></span></label></fieldset>
+      <div class="own"><label><span class="vh">Describe your problem in one sentence</span><input id="mine" type="text" maxlength="200" autocomplete="off" placeholder="What is slow or breaking?"></label><button class="btn" type="submit">Send it down the line</button></div>
+    </form>
+    <div class="run" id="run">
+      <ol class="stations"><li class="station" data-i="0"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><g transform="rotate(-4)"><rect x="-42" y="-86" width="84" height="80" fill="#ff9ed2"/><rect x="-42" y="-86" width="84" height="14" fill="#e0609f"/><path fill="#0c0a33" d="M-3.3 -36.9V-38.2Q-3.3 -41.1 -2.1 -42.9Q-1 -44.8 1.6 -46L2.5 -46.5Q5 -47.6 6.4 -49Q7.7 -50.3 7.7 -52.6Q7.7 -54.2 6.9 -55.3Q6.1 -56.5 4.7 -57.1Q3.2 -57.7 1.2 -57.7Q-0.8 -57.7 -2.4 -57Q-4 -56.4 -4.9 -55Q-5.8 -53.7 -5.8 -51.7V-50.4H-13.1V-51.6Q-13.1 -55.4 -11.2 -58.2Q-9.3 -61 -6 -62.5Q-2.8 -64 1.2 -64Q5.2 -64 8.3 -62.5Q11.4 -61.1 13.2 -58.5Q15 -55.9 15 -52.6Q15 -49.2 13.8 -47Q12.6 -44.9 10.7 -43.6Q8.8 -42.3 6.8 -41.3L5.9 -40.9Q4.9 -40.4 4.5 -39.8Q4.1 -39.1 4.1 -37.9V-36.9ZM0.6 -23.2Q-1.6 -23.2 -3.2 -24.7Q-4.7 -26.2 -4.7 -28.5Q-4.7 -30.9 -3.2 -32.4Q-1.6 -33.9 0.6 -33.9Q2.9 -33.9 4.4 -32.4Q5.9 -30.9 5.9 -28.5Q5.9 -26.2 4.4 -24.7Q2.9 -23.2 0.6 -23.2Z"/></g></svg></div><h3>Problem</h3><p>Who wants it, what they use today, and which result would stop the project.</p></li><li class="station" data-i="1"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-40" y="-96" width="80" height="96" fill="#ffffff"/><rect x="-28" y="-84" width="38" height="9" fill="#0c0a33"/><rect x="-28" y="-65" width="11" height="11" fill="#2fd06b"/><rect x="-11" y="-63" width="38" height="7" fill="#b9b3e6"/><rect x="-28" y="-47" width="11" height="11" fill="#2fd06b"/><rect x="-11" y="-45" width="30" height="7" fill="#b9b3e6"/><rect x="-28" y="-29" width="11" height="11" fill="#ff9ed2"/><rect x="-11" y="-27" width="36" height="7" fill="#b9b3e6"/></svg><svg class="paw" viewBox="-32 -32 64 64" aria-hidden="true"><g transform="translate(0 0) rotate(-14) scale(1)"><circle r="29" fill="#2fd06b"/><g fill="#0c0a33"><path d="M0-3c8 0 14 7 14 12 0 7-8 6-14 6s-14 1-14-6c0-5 6-12 14-12z"/><ellipse cx="-14" cy="-6" rx="4.6" ry="6"/><ellipse cx="-5" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="6" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="15" cy="-6" rx="4.6" ry="6"/></g></g></svg></div><h3>PRD</h3><p>What the first version does, what waits, and what each user costs to serve.</p></li><li class="station" data-i="2"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><g transform="translate(-62 0)"><rect x="-2" y="-84" width="4" height="12" fill="#0c0a33"/><circle cy="-86" r="5" fill="#ffbc5e"/><rect x="-21" y="-74" width="42" height="32" fill="#16d5ff"/><circle cx="-8" cy="-59" r="4.5" fill="#0c0a33"/><circle cx="8" cy="-59" r="4.5" fill="#0c0a33"/><rect x="-16" y="-38" width="32" height="30" fill="#16d5ff"/><rect x="-20" y="-8" width="14" height="8" fill="#0c0a33"/><rect x="6" y="-8" width="14" height="8" fill="#0c0a33"/><path d="M16-30L34-24" stroke="#16d5ff" stroke-width="8"/></g><rect x="-26" y="-46" width="46" height="46" fill="#ffbc5e"/><rect x="-26" y="-46" width="46" height="8" fill="#e08a1e"/><rect x="-26" y="-7" width="46" height="7" fill="#e08a1e"/><rect x="-8.0" y="-46" width="10" height="17" fill="#ffffff"/><g class="hoist"><g transform="translate(0 -46)"><rect x="-20" y="-34" width="34" height="34" fill="#ffbc5e"/><rect x="-20" y="-34" width="34" height="6" fill="#e08a1e"/><rect x="-20" y="-7" width="34" height="7" fill="#e08a1e"/><rect x="-8.0" y="-34" width="10" height="12" fill="#ffffff"/></g></g><g transform="translate(58 0)"><rect x="-2" y="-84" width="4" height="12" fill="#0c0a33"/><circle cy="-86" r="5" fill="#ffbc5e"/><rect x="-21" y="-74" width="42" height="32" fill="#2fd06b"/><circle cx="-8" cy="-59" r="4.5" fill="#0c0a33"/><circle cx="8" cy="-59" r="4.5" fill="#0c0a33"/><rect x="-16" y="-38" width="32" height="30" fill="#2fd06b"/><rect x="-20" y="-8" width="14" height="8" fill="#0c0a33"/><rect x="6" y="-8" width="14" height="8" fill="#0c0a33"/><path d="M-16-30L-36-24" stroke="#2fd06b" stroke-width="8"/></g></svg></div><h3>Build</h3><p>Agents work phase by phase, so there is something to try early.</p></li><li class="station" data-i="3"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><path d="M-52 0V-96H52V0H36V-80H-36V0z" fill="#0c0a33"/><rect x="-36" y="-80" width="72" height="80" fill="#16d5ff" fill-opacity=".35"/><rect x="-25" y="-50" width="50" height="50" fill="#ffbc5e"/><rect x="-25" y="-50" width="50" height="8" fill="#e08a1e"/><rect x="-25" y="-7" width="50" height="7" fill="#e08a1e"/><rect x="-5.0" y="-50" width="10" height="18" fill="#ffffff"/><circle cx="0.0" cy="-19" r="14" fill="#2fd06b"/><path d="M-7.0 -19l5 5 9-10" fill="none" stroke="#0c0a33" stroke-width="4.5"/><rect class="scan" x="-36" y="-44" width="72" height="5" fill="#ffffff"/></svg></div><h3>Check</h3><p>Automated tests, bots that use it like a person, and a second agent that judges.</p></li><li class="station" data-i="4"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-30" y="-98" width="60" height="98" rx="9" fill="#0c0a33"/><rect x="-23" y="-88" width="46" height="74" fill="#16d5ff"/><g transform="translate(0 -38)"><rect x="-15" y="-30" width="30" height="30" fill="#ffbc5e"/><rect x="-15" y="-30" width="30" height="5" fill="#e08a1e"/><rect x="-15" y="-7" width="30" height="7" fill="#e08a1e"/><rect x="-5.0" y="-30" width="10" height="11" fill="#ffffff"/></g><rect x="-17" y="-29" width="34" height="7" fill="#ffffff"/><rect class="bar" x="-17" y="-29" width="34" height="7" fill="#2fd06b"/></svg></div><h3>Deploy</h3><p>A real build on a real phone, then a closed test.</p></li><li class="station" data-i="5"><div class="bay"><svg class="prop" viewBox="-84 -112 200 112" aria-hidden="true"><rect x="-52" y="-78" width="104" height="78" fill="#ffbc5e"/><rect x="-40" y="-48" width="46" height="34" fill="#16d5ff"/><rect x="16" y="-50" width="26" height="50" fill="#0c0a33"/><circle cx="36" cy="-24" r="3" fill="#ffbc5e"/><g transform="translate(-17 -14)"><rect x="-13" y="-26" width="26" height="26" fill="#ffbc5e"/><rect x="-13" y="-26" width="26" height="4" fill="#e08a1e"/><rect x="-13" y="-7" width="26" height="7" fill="#e08a1e"/><rect x="-5.0" y="-26" width="10" height="9" fill="#ffffff"/></g><path d="M-58.0-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/><path d="M-34.8-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ffffff"/><path d="M-11.6-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/><path d="M11.6-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ffffff"/><path d="M34.8-92h23.2v24a11.6 11.6 0 0 1-23.2 0z" fill="#ff9ed2"/></svg><svg class="paw" viewBox="-32 -32 64 64" aria-hidden="true"><g transform="translate(0 0) rotate(-14) scale(1)"><circle r="29" fill="#2fd06b"/><g fill="#0c0a33"><path d="M0-3c8 0 14 7 14 12 0 7-8 6-14 6s-14 1-14-6c0-5 6-12 14-12z"/><ellipse cx="-14" cy="-6" rx="4.6" ry="6"/><ellipse cx="-5" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="6" cy="-14" rx="4.6" ry="6.4"/><ellipse cx="15" cy="-6" rx="4.6" ry="6"/></g></g></svg></div><h3>Release</h3><p>Store page, privacy, pricing and rollout are checked off before it goes live.</p></li></ol>
+      <div class="runner" id="runner"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div>
+    </div>
+    <div class="after"><p>The paw print is my approval. Nothing passes the PRD or the release without it.</p><a class="btn" id="send" href="mailto:tamthanh770@gmail.com">Email me this problem</a></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="kanban">
+    <div class="wrap workhead"><h2>What came off the line</h2></div>
+    <article class="job"><div class="wrap">
+      <div class="pic"><img src="./assets/work/agentic-kanban.webp" width="1840" height="920" loading="lazy" alt="The agentic-kanban board: tasks in self-check, one rejected by the judge, and two waiting for a person."></div>
+      <div><h3>agentic-kanban</h3><dl>
+        <div><dt>Problem</dt><dd>AI agents can do the work, but they should not be the ones who approve it.</dd></div>
+        <div><dt>What holds it</dt><dd>One agent builds, another checks, a third judges, and a person signs off. The server refuses any shortcut.</dd></div>
+        <div><dt>Where it is now</dt><dd>Public on GitHub. It runs on your own machine, with TypeScript, SQLite and MCP.</dd></div></dl>
+        <a class="link" href="https://github.com/codehand/agentic-kanban">Read the code</a></div>
+    </div></article>
+  </div>
+  <article class="job tank flip"><div class="wrap">
+    <div class="pic"><img src="./assets/work/tread-and-mortar-cut.webp" width="1700" height="860" loading="lazy" alt="A blue tank with a red dozer blade, beside two Tread and Mortar screens: the campaign map and a battle against two bosses."></div>
+    <div><h3>Tread & Mortar</h3><dl>
+      <div><dt>Problem</dt><dd>Bring a classic top-down tank battle to Android in 3D. The brief asked for 18 stages and 3 bosses.</dd></div>
+      <div><dt>What holds it</dt><dd>163 automated tests, and bots that play every stage to prove it can be won.</dd></div>
+      <div><dt>Where it is now</dt><dd>21 stages and 6 bosses, in closed testing on Google Play six days after the brief.</dd></div></dl></div>
+  </div></article>
+  <article class="job orchid"><div class="wrap">
+    <div class="pic"><img src="./assets/work/dendrobium-cut.webp" width="1700" height="860" loading="lazy" alt="A potted Dendrobium orchid in bloom, beside two app screens: a garden of plants and a gene book."></div>
+    <div><h3>Dendrobium</h3><dl>
+      <div><dt>Problem</dt><dd>Growing and crossbreeding orchids, offline, on iPhone, Mac and Android, with plants that live by the real calendar.</dd></div>
+      <div><dt>What holds it</dt><dd>The genetics run in Python, Swift and Kotlin. If the three differ by one byte, the build fails.</dd></div>
+      <div><dt>Where it is now</dt><dd>In development, in Vietnamese, English, Traditional Chinese and Thai.</dd></div></dl></div>
+  </div></article>
+  <div class="older"><div class="wrap"><h3>Shipped earlier</h3><ul>
+    <li><b>TKG Marketplace</b>A cross-region marketplace for collectible shoes, clothing and jewelry, on web, iOS and Android.</li>
+    <li><b>Daily Pharmacie</b>Pharmacy commerce that grows from one shop to a B2B trading platform with tiered pricing.</li>
+    <li><b><a href="https://github.com/codehand/gapi">gapi</a></b>A desktop API client that keeps saved requests and credentials encrypted.</li>
+  </ul></div></div>
+</section>
+
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <div class="say"><h2>Seven floors of shipping software</h2><p>Before AI agents, I did this by hand and with teams, since 2014. Pick a floor to see what happened there.</p></div>
+    <div class="tower"><div class="shaft"><div class="lift" id="lift"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div></div><ol id="floors" reversed><li class="floor"><button type="button" aria-expanded="false" aria-controls="f6"><span class="who"><b>Buymed</b><span>Senior software engineer<i>2024 to 2025</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-66" y="-54" width="58" height="54" fill="#ffbc5e"/><rect x="-66" y="-54" width="58" height="7" fill="#e08a1e"/><rect x="-41.0" y="-54" width="8" height="16" fill="#ffffff"/><path d="M-42-29h10v8h8v9h-8v8h-10v-8h-8v-9h8z" fill="#2fd06b"/><rect x="2" y="-38" width="44" height="38" fill="#ffbc5e"/><rect x="2" y="-38" width="44" height="7" fill="#e08a1e"/><rect x="20.0" y="-38" width="8" height="16" fill="#ffffff"/><g transform="translate(24 -48) rotate(-8)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#16d5ff"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g></svg></button><div class="more" id="f6"><p>Back for a second stint with the pharmacy marketplace behind thuocsi.vn.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f5"><span class="who"><b>Sky Mavis</b><span>Senior backend engineer<i>2023 to 2024</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><path d="M-36-54H36c22 0 30 26 32 42 1 14-16 16-24 5L34-18H-34L-44-7c-8 11-25 9-24-5 2-16 10-42 32-42z" fill="#ffffff"/><path d="M-39-46h9v8h8v9h-8v8h-9v-8h-8v-9h8z" fill="#0c0a33"/><circle cx="27" cy="-29" r="6" fill="#ff9ed2"/><circle cx="41" cy="-41" r="6" fill="#2fd06b"/></svg></button><div class="more" id="f5"><p>Worked on the platform behind Mavis Hub, used for more than 300 games and by 5,000 active users.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f4"><span class="who"><b>Buymed</b><span>Senior software engineer<i>2020 to 2023</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-54" y="-50" width="50" height="50" rx="7" fill="#ffbc5e"/><rect x="-58" y="-66" width="58" height="17" rx="3" fill="#ffffff"/><rect x="-54" y="-35" width="50" height="23" fill="#ffffff"/><path d="M-32-32h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#2fd06b"/><g transform="translate(26 -10) rotate(0)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#ff9ed2"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g><g transform="translate(52 -28) rotate(-32)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#16d5ff"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g><g transform="translate(20 -34) rotate(18)"><path d="M0-9H-14a9 9 0 0 0 0 18H0z" fill="#2fd06b"/><path d="M0-9H14a9 9 0 0 1 0 18H0z" fill="#ffffff"/></g></svg></button><div class="more" id="f4"><p>Helped move the company from its ERP to in-house Go services, and took the system to Cambodia and Thailand.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f3"><span class="who"><b>Techub IO</b><span>Senior software engineer<i>2019 to 2020</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-50" y="-66" width="100" height="18" fill="#ffffff"/><rect x="-42" y="-60" width="46" height="6" fill="#2a1a94"/><circle class="led" style="animation-delay:-0s" cx="24" cy="-57" r="4.5" fill="#2fd06b"/><circle class="led" style="animation-delay:-0.4s" cx="38" cy="-57" r="4.5" fill="#e08a1e"/><rect x="-50" y="-44" width="100" height="18" fill="#ffffff"/><rect x="-42" y="-38" width="46" height="6" fill="#2a1a94"/><circle class="led" style="animation-delay:-0.3s" cx="24" cy="-35" r="4.5" fill="#2fd06b"/><circle class="led" style="animation-delay:-0.7s" cx="38" cy="-35" r="4.5" fill="#e08a1e"/><rect x="-50" y="-22" width="100" height="18" fill="#ffffff"/><rect x="-42" y="-16" width="46" height="6" fill="#2a1a94"/><circle class="led" style="animation-delay:-0.7s" cx="24" cy="-13" r="4.5" fill="#2fd06b"/><circle class="led" style="animation-delay:-1.1s" cx="38" cy="-13" r="4.5" fill="#e08a1e"/></svg></button><div class="more" id="f3"><p>Led a backend team of four and rebuilt a travel product for the Singapore market as Go microservices.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f2"><span class="who"><b>Giao Hang Nhanh</b><span>Senior software engineer<i>2017 to 2019</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-78" y="-62" width="96" height="50" fill="#ffffff"/><path d="M22-48H50L70-28V-12H22z" fill="#16d5ff"/><path d="M30-41H47L58-28H30z" fill="#0c0a33"/><rect x="-78" y="-14" width="148" height="6" fill="#e08a1e"/><circle cx="-50" cy="-12" r="9.5" fill="#0c0a33" stroke="#ffbc5e" stroke-width="5"/><circle cx="44" cy="-12" r="9.5" fill="#0c0a33" stroke="#ffbc5e" stroke-width="5"/><rect x="-66" y="-50" width="34" height="30" fill="#ffbc5e"/><rect x="-66" y="-50" width="34" height="7" fill="#e08a1e"/><rect x="-53.0" y="-50" width="8" height="16" fill="#ffffff"/><rect x="-26" y="-42" width="28" height="22" fill="#ffbc5e"/><rect x="-26" y="-42" width="28" height="7" fill="#e08a1e"/><rect x="-16.0" y="-42" width="8" height="16" fill="#ffffff"/></svg></button><div class="more" id="f2"><p>Built services for a delivery network handling 300,000 to 400,000 orders a day. Employee of the year in 2017 and 2018.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f1"><span class="who"><b>Trycz</b><span>Ruby on Rails developer<i>2016 to 2017</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><rect x="-74" y="-7" width="148" height="7" fill="#16d5ff"/><rect x="-62" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="-34" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="-4" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="26" y="-13" width="7" height="13" fill="#16d5ff"/><rect x="56" y="-13" width="7" height="13" fill="#16d5ff"/><path d="M-24-66H24L42-46 0-13-42-46z" fill="#ff9ed2"/><path d="M-42-46H42L0-13z" fill="#e0609f"/><path d="M-14-46H14L0-13z" fill="#ff9ed2"/></svg></button><div class="more" id="f1"><p>Recruiting and HR tools that matched candidates with companies in Japan.</p></div></li><li class="floor"><button type="button" aria-expanded="false" aria-controls="f0"><span class="who"><b>Meme Media</b><span>Java web developer<i>2014 to 2016</i></span></span><svg class="room" viewBox="-90 -78 180 80" aria-hidden="true"><path d="M-32-44H20V-14a14 14 0 0 1-14 14H-18a14 14 0 0 1-14-14z" fill="#ffffff"/><path d="M20-36h8a12 12 0 0 1 0 24h-8" fill="none" stroke="#ffffff" stroke-width="7"/><rect x="-32" y="-44" width="52" height="9" fill="#e08a1e"/><g class="steam" fill="none" stroke="#16d5ff" stroke-width="5" stroke-linecap="round"><path d="M-18-52q-7-7 0-14M-4-52q-7-7 0-14M10-52q-7-7 0-14"/></g></svg></button><div class="more" id="f0"><p>Live video and ads for up to 35,000 people watching at once.</p></div></li></ol></div>
+  </div>
+  <div class="ground"></div>
+</section>
+
+<section class="end" id="contact">
+  <div class="wrap top"><h2>Have a process to fix or a product to start?</h2>
+    <a class="mail" href="mailto:tamthanh770@gmail.com">tamthanh770@gmail.com</a>
+    <div class="sit"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>Mofy, Ho Chi Minh City</span><a href="https://github.com/codehand">GitHub</a><a href="https://www.linkedin.com/in/mofy-nguyen">LinkedIn</a><a href="./pages/mission.html">Agent console</a></div></footer>
+
+<script>
+(function(){
+  var CASES={"process": ["How often it happens, what each run costs, and the number that would count as fixed.", "The new flow on one page: who approves what, and what stays manual.", "Agents build the smallest flow that removes one whole step.", "Old way and new way run side by side on the same inputs. Any difference stops it.", "One team uses it first, with a way back to the old flow.", "I compare the result with the number we set, then sign off the rollout."], "idea": ["Who wants it, what they use today, and which result would stop the project.", "What the first version does, what waits, and what each user costs to serve.", "Agents work phase by phase, so there is something to try early.", "Automated tests, bots that use it like a person, and a second agent that judges.", "A real build on a real phone, then a closed test.", "Store page, privacy, pricing and rollout are checked off before it goes live."], "system": ["What breaks, what it costs to keep, and what must never stop.", "Which part moves first, and how old and new live together until it has.", "Agents replace one part at a time behind the same interface.", "Both versions must give the same answer before anyone is moved over.", "A small share of the traffic first, with a switch back.", "The old part is turned off only after I sign off the new one."]},TITLES={"process": "A slow manual process", "idea": "A product idea", "system": "An ageing system"};
+  var $=function(s,r){return (r||document).querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st=all('.station'),runner=$('#runner'),run=$('#run'),mine=$('#mine'),send=$('#send'),form=$('#form'),timers=[],at=-1;
+  function place(i){var b=$('.bay',st[i]),r=run.getBoundingClientRect(),q=b.getBoundingClientRect();
+    runner.style.transform='translate('+(q.left-r.left-4)+'px,'+(q.bottom-r.top-runner.offsetHeight+2)+'px)'}
+  function jump(i){runner.style.transition='none';var b=$('.bay',st[i]).getBoundingClientRect(),r=run.getBoundingClientRect();
+    runner.style.transform='translate('+(-innerWidth*.2-90)+'px,'+(b.bottom-r.top-runner.offsetHeight+2)+'px)';runner.offsetWidth;runner.style.transition=''}
+  function kind(){return form.elements['case'].value}
+  function mail(){var k=kind(),own=mine.value.trim();
+    var body='Hi Mofy,\n\nMy problem: '+(own||TITLES[k])+'\nIt is closest to: '+TITLES[k]+'\n\nHow often it happens or who needs it:\nWhat it costs today:\nWhat would count as solved:\n';
+    send.href='mailto:tamthanh770@gmail.com?subject='+encodeURIComponent('A problem for the line: '+(own||TITLES[k]).slice(0,80))+'&body='+encodeURIComponent(body)}
+  var seen=null,queue=[],busy=false;
+  function tall(){return run.offsetHeight>innerHeight*.95}
+  function next(){if(busy||!queue.length)return;busy=true;queue.sort();var i=queue.shift();
+    if(i===0||st[i].offsetTop!==st[i-1].offsetTop)jump(i);
+    at=i;place(i);timers.push(setTimeout(function(){st[i].classList.add('on')},560));timers.push(setTimeout(function(){busy=false;next()},860))}
+  function follow(){queue=[];busy=false;jump(0);seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seen.unobserve(e.target);queue.push(+e.target.parentNode.dataset.i)}});next()},{rootMargin:'0px 0px -18% 0px',threshold:.9});
+    st.forEach(function(s){seen.observe($('.bay',s))})}
+  function go(){timers.forEach(clearTimeout);timers=[];if(seen){seen.disconnect();seen=null}
+    CASES[kind()].forEach(function(t,i){$('p',st[i]).textContent=t});mail();
+    if(calm){st.forEach(function(s){s.classList.add('on')});at=5;place(5);return}
+    st.forEach(function(s){s.classList.remove('on')});if(tall()){follow();return}jump(0);
+    var top=null,t=60;
+    st.forEach(function(s,i){var y=s.offsetTop;
+      if(top!==null&&y!==top){(function(i){timers.push(setTimeout(function(){jump(i)},t))})(i);t+=60}
+      top=y;
+      timers.push(setTimeout(function(){at=i;place(i)},t));
+      timers.push(setTimeout(function(){s.classList.add('on')},t+620));t+=1500});
+  }
+  form.addEventListener('change',function(e){if(e.target.name==='case')go()});
+  mine.addEventListener('input',mail);
+  form.addEventListener('submit',function(e){e.preventDefault();mine.blur();go();run.scrollIntoView({behavior:calm?'auto':'smooth',block:tall()?'start':'center'})});
+  addEventListener('resize',function(){if(at>=0)place(at);lift()});
+  mail();
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.05});o.observe(run)}else go();
+
+  var fl=all('.floor'),lif=$('#lift'),open=fl.length-1;
+  function lift(){lif.style.transform='translateY('+(fl[open].offsetTop-$('.shaft').offsetTop)+'px)'}
+  function pick(i){open=i;fl.forEach(function(f,j){f.classList.toggle('lit',j===i);$('button',f).setAttribute('aria-expanded',j===i)});lift();setTimeout(lift,calm?0:320)}
+  fl.forEach(function(f,i){$('button',f).addEventListener('click',function(){pick(i)})});
+  pick(open);
+  if('IntersectionObserver' in window&&!calm){var o2=new IntersectionObserver(function(e){if(e[0].isIntersecting){o2.disconnect();if(open===fl.length-1)setTimeout(function(){if(open===fl.length-1)pick(4)},700)}},{threshold:.3});o2.observe($('.tower'))}
+})();
+</script>
 </body>
-
 </html>
