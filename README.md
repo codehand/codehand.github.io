@@ -7,4 +7,4 @@ Mofy's portfolio, live at https://codehand.github.io.
 - `assets/fonts`: Space Grotesk, served from here.
 - `assets/work`: project pictures.
 
-GitHub Pages serves the `releases/v4` branch.
+GitHub Pages serves the `releases/v4` branch. `master` holds the same site: change `master` first, then bring it to `releases/v4`.
