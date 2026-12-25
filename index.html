@@ -89,18 +89,28 @@ img,svg{display:block}
 .after{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:clamp(36px,5vw,60px)}
 .after p{max-width:44ch;font-size:1.25rem;line-height:1.4}
 
-/* finished work: crates on the belt */
-.goods{background:var(--ink);padding-block:clamp(64px,9vw,128px) clamp(56px,8vw,112px);overflow:hidden}
-.goods .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px}
-.goods ul{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:clamp(36px,4.5vw,60px);padding-bottom:24px}
-.goods ul::after{content:"";position:absolute;left:-60vw;right:-60vw;bottom:0;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--viod);animation:roll 1.6s linear infinite}
-.goods li{display:grid}
-.goods li a{display:flex;flex-direction:column;min-height:330px;padding:20px 18px 0;text-decoration:none;color:var(--ink);transition:transform .16s cubic-bezier(.3,0,.3,1)}
-.goods li a:hover{transform:translateY(-12px)}.goods li a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
-.goods b{font-size:clamp(1.25rem,1.75vw,1.5rem);line-height:1.1;letter-spacing:-.02em}
-.goods li span{margin-top:8px;font-size:1.0625rem;line-height:1.38}
-.goods li img{width:calc(100% + 36px);max-width:none;height:auto;margin:auto -18px 0;padding-top:22px}
-.t-wht{background:var(--wht)}.t-grn{background:var(--grn)}.t-pnk{background:var(--pnk)}.t-sky{background:var(--sky)}.goods .t-vio{background:var(--vio);color:var(--wht)}
+/* finished work, one colour each */
+.job{padding-block:clamp(56px,7vw,104px)}
+.job .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.job img{width:100%;height:auto}
+.job h3{font-size:clamp(2rem,3.8vw,3.25rem);line-height:1.02}
+.job dl{margin-top:26px;display:grid;gap:18px}
+.job dt{font-weight:700;font-size:1.0625rem}
+.job dd{font-size:1.125rem;line-height:1.48}
+.job .link{display:inline-block;margin-top:16px;padding-block:10px;font-weight:700}
+.workhead{padding-top:clamp(64px,9vw,128px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px}
+.kanban{background:var(--ink)}.kanban dd{color:#d9d4f7}
+.tank{background:var(--grn);color:var(--ink)}
+.orchid{background:var(--pnk);color:var(--ink)}
+.waffle{background:var(--vio)}.waffle dd{color:#e9e4ff}
+.brain{background:var(--sky);color:var(--ink)}
+.flip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip .pic{order:2}
+.older{background:var(--ink);padding-block:clamp(52px,6vw,88px)}
+.older ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:26px}
+.older h3{font-size:1.75rem}
+.older b{display:block;font-size:1.1875rem}
+.older li{color:#d9d4f7;font-size:1.0625rem;line-height:1.5}
+.older b,.older a{color:var(--wht)}
 
 /* the tower */
 .jobs{background:var(--amb);color:var(--ink);padding-top:clamp(64px,9vw,128px);overflow:hidden}
@@ -159,16 +169,14 @@ img,svg{display:block}
 .steam{animation:steam 2.4s ease-in-out infinite alternate}@keyframes steam{0%{transform:translateX(-3px)}100%{transform:translateX(3px)}}
 .led{animation:led 1.1s steps(1) infinite}@keyframes led{0%{opacity:1}50%,100%{opacity:.25}}
 
-@media (max-width:1180px){.goods li a{min-height:290px;padding:18px 14px 0}.goods li img{width:calc(100% + 28px);margin-inline:-14px}.goods li span{font-size:1rem}.goods b{font-size:1.1875rem}}
-@media (max-width:940px){.goods ul{grid-template-columns:minmax(0,1fr);gap:10px}
-.goods li a{display:grid;grid-template-columns:minmax(0,1fr) min(42%,230px);grid-template-rows:auto 1fr;column-gap:18px;min-height:0;padding:22px 0 0 22px}.goods li a:hover{transform:translateX(12px)}.goods li span{padding-bottom:22px}
-.goods li img{grid-column:2;grid-row:1/3;width:100%;margin:0;padding:0;align-self:end}}
 @media (max-width:1080px){.stations{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:44px}
 .stations::before{display:none}
 .bay::after{content:"";position:absolute;left:-60vw;right:-60vw;top:100%;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--ink);z-index:0}}
 @media (max-width:860px){
-.lead .wrap,.jobs .wrap{grid-template-columns:minmax(0,1fr)}
+.lead .wrap,.job .wrap,.flip .wrap,.jobs .wrap{grid-template-columns:minmax(0,1fr)}
 .jobs .say{position:static;padding-bottom:0}
+.flip .pic{order:0}
+.older ul{grid-template-columns:minmax(0,1fr)}
 .picks{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 @media (max-width:620px){
@@ -238,11 +246,53 @@ body{font-size:1.0625rem}
   </div>
 </section>
 
-<section class="goods" id="work">
-  <div class="wrap">
-    <div class="head"><h2>What came off the line</h2><a class="btn" href="./projects/">See all the projects</a></div>
-    <ul><li><a class="t-wht" href="./projects/#agentic-kanban"><b>agentic-kanban</b><span>AI agents do the work and a person signs it off.</span><img src="./assets/work/agentic-kanban.webp" width="1840" height="920" loading="lazy" alt=""></a></li><li><a class="t-grn" href="./projects/#tread-and-mortar"><b>Tread & Mortar</b><span>A 3D tank battle for Android, in closed testing.</span><img src="./assets/work/tread-and-mortar-cut.webp" width="1700" height="860" loading="lazy" alt=""></a></li><li><a class="t-pnk" href="./projects/#dendrobium"><b>Dendrobium</b><span>Grow and crossbreed orchids, offline.</span><img src="./assets/work/dendrobium-cut.webp" width="1700" height="860" loading="lazy" alt=""></a></li><li><a class="t-vio" href="./projects/#cuddly-waffle"><b>Cuddly Waffle</b><span>See where the time at your Mac goes.</span><img src="./assets/work/cuddly-waffle.svg" width="1440" height="936" loading="lazy" alt=""></a></li><li><a class="t-sky" href="./projects/#com-brain"><b>com-brain</b><span>One memory for Claude Code and Codex.</span><img src="./assets/work/com-brain-cut.svg" width="1440" height="508" loading="lazy" alt=""></a></li></ul>
+<section id="work">
+  <div class="kanban">
+    <div class="wrap workhead"><h2>What came off the line</h2><a class="btn" href="./projects/">See all the projects</a></div>
+    <article class="job"><div class="wrap">
+      <div class="pic"><img src="./assets/work/agentic-kanban.webp" width="1840" height="920" loading="lazy" alt="The agentic-kanban board: tasks in self-check, one rejected by the judge, and two waiting for a person."></div>
+      <div><h3>agentic-kanban</h3><dl>
+        <div><dt>Problem</dt><dd>AI agents can do the work, but they should not be the ones who approve it.</dd></div>
+        <div><dt>What holds it</dt><dd>One agent builds, another checks, a third judges, and a person signs off. The server refuses any shortcut.</dd></div>
+        <div><dt>Where it is now</dt><dd>Public on GitHub. It runs on your own machine, with TypeScript, SQLite and MCP.</dd></div></dl>
+        <a class="link" href="https://github.com/codehand/agentic-kanban">Read the code</a></div>
+    </div></article>
   </div>
+  <article class="job tank flip"><div class="wrap">
+    <div class="pic"><img src="./assets/work/tread-and-mortar-cut.webp" width="1700" height="860" loading="lazy" alt="A blue tank with a red dozer blade, beside two Tread and Mortar screens: the campaign map and a battle against two bosses."></div>
+    <div><h3>Tread & Mortar</h3><dl>
+      <div><dt>Problem</dt><dd>Bring a classic top-down tank battle to Android in 3D. The brief asked for 18 stages and 3 bosses.</dd></div>
+      <div><dt>What holds it</dt><dd>163 automated tests, and bots that play every stage to prove it can be won.</dd></div>
+      <div><dt>Where it is now</dt><dd>21 stages and 6 bosses, in closed testing on Google Play six days after the brief.</dd></div></dl></div>
+  </div></article>
+  <article class="job orchid"><div class="wrap">
+    <div class="pic"><img src="./assets/work/dendrobium-cut.webp" width="1700" height="860" loading="lazy" alt="A potted Dendrobium orchid in bloom, beside two app screens: a garden of plants and a gene book."></div>
+    <div><h3>Dendrobium</h3><dl>
+      <div><dt>Problem</dt><dd>Growing and crossbreeding orchids, offline, on iPhone, Mac and Android, with plants that live by the real calendar.</dd></div>
+      <div><dt>What holds it</dt><dd>The genetics run in Python, Swift and Kotlin. If the three differ by one byte, the build fails.</dd></div>
+      <div><dt>Where it is now</dt><dd>In development, in Vietnamese, English, Traditional Chinese and Thai.</dd></div></dl></div>
+  </div></article>
+  <article class="job waffle flip"><div class="wrap">
+    <div class="pic"><img src="./assets/work/cuddly-waffle.svg" width="1440" height="936" loading="lazy" alt="The word WAFFLE made of waffles with a cat on it, above the Day view of the app. The squares of the waffles have the colours of the day under them: blue for work, orange for distraction, grey for the rest."></div>
+    <div><h3>Cuddly Waffle</h3><dl>
+      <div><dt>Problem</dt><dd>You can spend a whole day at your Mac and not know where it went.</dd></div>
+      <div><dt>What holds it</dt><dd>The app makes no network connection, so what it records stays on the Mac. It has more than 1,200 tests.</dd></div>
+      <div><dt>Where it is now</dt><dd>Working on macOS in four languages. The code is public. There is no download yet, so you build it yourself.</dd></div></dl>
+      <a class="link" href="https://github.com/codehand/cuddly-waffle">Read the code</a></div>
+  </div></article>
+  <article class="job brain"><div class="wrap">
+    <div class="pic"><img src="./assets/work/com-brain-cut.svg" width="1440" height="508" loading="lazy" alt="The word BRAIN as a warehouse. One robot puts crates on a belt, the letters scan, check and store them, and a second robot picks them up."></div>
+    <div><h3>com-brain</h3><dl>
+      <div><dt>Problem</dt><dd>Every new AI session starts blank, so decisions get explained again and again.</dd></div>
+      <div><dt>What holds it</dt><dd>Each project has its own memory and each account its own rights. The server refuses anything outside them.</dd></div>
+      <div><dt>Where it is now</dt><dd>Public on GitHub, and running on my own machine for Claude Code and Codex. Built on Cognee, PostgreSQL and MCP.</dd></div></dl>
+      <a class="link" href="https://github.com/codehand/com-brain">Read the code</a></div>
+  </div></article>
+  <div class="older"><div class="wrap"><h3>Shipped earlier</h3><ul>
+    <li><b>TKG Marketplace</b>A cross-region marketplace for collectible shoes, clothing and jewelry, on web, iOS and Android.</li>
+    <li><b>Daily Pharmacie</b>Pharmacy commerce that grows from one shop to a B2B trading platform with tiered pricing.</li>
+    <li><b><a href="https://github.com/codehand/gapi">gapi</a></b>A desktop API client that keeps saved requests and credentials encrypted.</li>
+  </ul></div></div>
 </section>
 
 <section class="jobs" id="jobs">
