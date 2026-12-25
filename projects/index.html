@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects by Mofy</title>
+<meta name="description" content="Five projects built with AI agents: what the problem was, what holds each one together, and where it is now.">
+<meta property="og:title" content="Projects by Mofy">
+<meta property="og:description" content="What the problem was, what holds each one together, and where it is now.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codehand.github.io/projects/">
+<meta property="og:image" content="https://codehand.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16d5ff">
+<link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLXEWJM74K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LLXEWJM74K');</script>
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(../assets/fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(../assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(../assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+:root{--sky:#16d5ff;--ink:#0c0a33;--vio:#5b3ff0;--viod:#2a1a94;--amb:#ffbc5e;--ambd:#e08a1e;--grn:#2fd06b;--pnk:#ff9ed2;--wht:#fff;--pad:clamp(20px,5vw,72px);--max:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--wht);font:400 1.125rem/1.55 "Space Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,5.4rem);line-height:.98}
+h2{font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1.02}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+img,svg{display:block}
+:focus-visible{outline:4px solid var(--amb);outline-offset:3px}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--wht);color:var(--ink);padding:12px 18px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.0625rem;line-height:1.2;color:var(--ink);background:var(--amb);padding:17px 26px;text-decoration:none;box-shadow:6px 6px 0 var(--ambd);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ambd)}
+.btn.alt{background:var(--sky);box-shadow:6px 6px 0 #0a86b8}.btn.alt:hover{box-shadow:4px 4px 0 #0a86b8}
+.btn:active,.btn.alt:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ambd)}
+
+/* hero: sky above, factory floor below */
+.sky{background:var(--sky);color:var(--ink);overflow:hidden;position:relative}
+.nav{display:flex;align-items:center;gap:clamp(16px,3vw,36px);padding-block:22px;font-weight:500}
+.nav a{text-decoration:none;padding-block:10px}
+.nav a:hover{text-decoration:underline}
+.nav .home{font-weight:700;font-size:1.25rem;margin-right:auto}
+.line{width:min(100%,1060px,165vh);margin-inline:auto;overflow:visible;margin-top:clamp(8px,1vw,20px)}
+.lead{background:var(--ink);padding-block:clamp(36px,5vw,72px) clamp(64px,8vw,120px)}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.lead p{font-size:1.25rem;line-height:1.5;color:#e4e0ff}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:20px 22px;margin-top:28px}
+
+/* finished work, one colour each */
+.job{padding-block:clamp(56px,7vw,104px)}
+.job .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.job img{width:100%;height:auto}
+.job h3{font-size:clamp(2rem,3.8vw,3.25rem);line-height:1.02}
+.job dl{margin-top:26px;display:grid;gap:18px}
+.job dt{font-weight:700;font-size:1.0625rem}
+.job dd{font-size:1.125rem;line-height:1.48}
+.job .link{display:inline-block;margin-top:16px;padding-block:10px;font-weight:700}
+.workhead{padding-top:clamp(64px,9vw,128px)}
+.kanban{background:var(--ink)}.kanban dd{color:#d9d4f7}
+.tank{background:var(--grn);color:var(--ink)}
+.orchid{background:var(--pnk);color:var(--ink)}
+.waffle{background:var(--vio)}.waffle dd{color:#e9e4ff}
+.brain{background:var(--sky);color:var(--ink)}
+.flip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip .pic{order:2}
+.older{background:var(--ink);padding-block:clamp(52px,6vw,88px)}
+.older ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:26px}
+.older h3{font-size:1.75rem}
+.older b{display:block;font-size:1.1875rem}
+.older li{color:#d9d4f7;font-size:1.0625rem;line-height:1.5}
+.older b,.older a{color:var(--wht)}
+
+/* close */
+.end{background:var(--sky);color:var(--ink)}
+.end .top{padding-block:clamp(64px,9vw,128px) 0}
+.end .mail{display:inline-block;font-weight:700;letter-spacing:-.03em;font-size:clamp(1.45rem,5vw,4rem);line-height:1.1;margin-top:28px;overflow-wrap:anywhere}
+.sit{width:92px;margin-top:clamp(40px,6vw,80px);margin-left:auto}
+.sit svg{width:100%;overflow:visible}
+.foot{background:var(--ink);color:var(--wht);padding-block:26px 34px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:4px 30px;font-weight:500}
+.foot span{margin-right:auto;padding-block:9px}
+.foot a{padding-block:9px}
+@keyframes roll{to{background-position:70px 0,0 0}}
+.tail{transform-origin:0 0;animation:tail 2.6s ease-in-out infinite alternate}@keyframes tail{0%,30%{transform:none}100%{transform:rotate(-24deg)}}
+.eye{animation:eye 5.2s infinite}@keyframes eye{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.sky{padding-bottom:24px}
+.top1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,76px);align-items:end;padding-top:clamp(28px,5vw,72px)}
+.top1 p{font-size:1.25rem;line-height:1.5}
+.jump{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:22px;font-weight:700}.jump a{padding-block:10px}
+.perch{width:92px;margin:clamp(20px,3vw,40px) auto 0 0}.perch svg{width:100%;overflow:visible}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:repeating-linear-gradient(90deg,var(--amb) 0 32px,transparent 32px 70px) 0 0/auto 5px repeat-x,var(--ink);animation:roll 1.6s linear infinite}
+.job{scroll-margin-top:0}.job h2{font-size:clamp(2rem,3.8vw,3.25rem);line-height:1.02}.older h2{font-size:1.75rem;line-height:1.2}
+.end .btn{margin-top:30px}
+@media (max-width:860px){.top1,.job .wrap,.flip .wrap{grid-template-columns:minmax(0,1fr)}.flip .pic{order:0}.older ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){body{font-size:1.0625rem}.nav{gap:18px;font-size:1rem}.nav .opt{display:none}.nav a{padding-block:12px}.foot span{width:100%}.jump{gap:0 22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sky">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="home" href="../">Mofy</a>
+    <a href="../#process">Process</a>
+    <a href="./" aria-current="page">Projects</a>
+    <a class="opt" href="../#jobs">Experience</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <div class="wrap">
+    <div class="top1"><h1>What came off the line</h1>
+    <div><p>For each project: the problem, what holds it together, and where it is now.</p>
+    <nav class="jump" aria-label="Projects"><a href="#agentic-kanban">agentic-kanban</a><a href="#tread-and-mortar">Tread & Mortar</a><a href="#dendrobium">Dendrobium</a><a href="#cuddly-waffle">Cuddly Waffle</a><a href="#com-brain">com-brain</a><a href="#earlier">Shipped earlier</a></nav></div></div>
+    <div class="perch"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="job kanban" id="agentic-kanban"><div class="wrap">
+    <div class="pic"><img src="../assets/work/agentic-kanban.webp" width="1840" height="920" loading="lazy" alt="The agentic-kanban board: tasks in self-check, one rejected by the judge, and two waiting for a person."></div>
+    <div><h2>agentic-kanban</h2><dl>
+      <div><dt>Problem</dt><dd>AI agents can do the work, but they should not be the ones who approve it.</dd></div>
+      <div><dt>What holds it</dt><dd>One agent builds, another checks, a third judges, and a person signs off. The server refuses any shortcut.</dd></div>
+      <div><dt>Where it is now</dt><dd>Public on GitHub. It runs on your own machine, with TypeScript, SQLite and MCP.</dd></div></dl>
+      <a class="link" href="https://github.com/codehand/agentic-kanban">Read the code</a></div>
+  </div></article>
+  <article class="job tank flip" id="tread-and-mortar"><div class="wrap">
+    <div class="pic"><img src="../assets/work/tread-and-mortar-cut.webp" width="1700" height="860" loading="lazy" alt="A blue tank with a red dozer blade, beside two Tread and Mortar screens: the campaign map and a battle against two bosses."></div>
+    <div><h2>Tread & Mortar</h2><dl>
+      <div><dt>Problem</dt><dd>Bring a classic top-down tank battle to Android in 3D. The brief asked for 18 stages and 3 bosses.</dd></div>
+      <div><dt>What holds it</dt><dd>163 automated tests, and bots that play every stage to prove it can be won.</dd></div>
+      <div><dt>Where it is now</dt><dd>21 stages and 6 bosses, in closed testing on Google Play six days after the brief.</dd></div></dl></div>
+  </div></article>
+  <article class="job orchid" id="dendrobium"><div class="wrap">
+    <div class="pic"><img src="../assets/work/dendrobium-cut.webp" width="1700" height="860" loading="lazy" alt="A potted Dendrobium orchid in bloom, beside two app screens: a garden of plants and a gene book."></div>
+    <div><h2>Dendrobium</h2><dl>
+      <div><dt>Problem</dt><dd>Growing and crossbreeding orchids, offline, on iPhone, Mac and Android, with plants that live by the real calendar.</dd></div>
+      <div><dt>What holds it</dt><dd>The genetics run in Python, Swift and Kotlin. If the three differ by one byte, the build fails.</dd></div>
+      <div><dt>Where it is now</dt><dd>In development, in Vietnamese, English, Traditional Chinese and Thai.</dd></div></dl></div>
+  </div></article>
+  <article class="job waffle flip" id="cuddly-waffle"><div class="wrap">
+    <div class="pic"><img src="../assets/work/cuddly-waffle.svg" width="1440" height="936" loading="lazy" alt="The word WAFFLE made of waffles with a cat on it, above the Day view of the app. The squares of the waffles have the colours of the day under them: blue for work, orange for distraction, grey for the rest."></div>
+    <div><h2>Cuddly Waffle</h2><dl>
+      <div><dt>Problem</dt><dd>You can spend a whole day at your Mac and not know where it went.</dd></div>
+      <div><dt>What holds it</dt><dd>The app makes no network connection, so what it records stays on the Mac. It has more than 1,200 tests.</dd></div>
+      <div><dt>Where it is now</dt><dd>Working on macOS in four languages. The code is public. There is no download yet, so you build it yourself.</dd></div></dl>
+      <a class="link" href="https://github.com/codehand/cuddly-waffle">Read the code</a></div>
+  </div></article>
+  <article class="job brain" id="com-brain"><div class="wrap">
+    <div class="pic"><img src="../assets/work/com-brain-cut.svg" width="1440" height="508" loading="lazy" alt="The word BRAIN as a warehouse. One robot puts crates on a belt, the letters scan, check and store them, and a second robot picks them up."></div>
+    <div><h2>com-brain</h2><dl>
+      <div><dt>Problem</dt><dd>Every new AI session starts blank, so decisions get explained again and again.</dd></div>
+      <div><dt>What holds it</dt><dd>Each project has its own memory and each account its own rights. The server refuses anything outside them.</dd></div>
+      <div><dt>Where it is now</dt><dd>Public on GitHub, and running on my own machine for Claude Code and Codex. Built on Cognee, PostgreSQL and MCP.</dd></div></dl>
+      <a class="link" href="https://github.com/codehand/com-brain">Read the code</a></div>
+  </div></article>
+  <div class="older" id="earlier"><div class="wrap"><h2>Shipped earlier</h2><ul>
+    <li><b>TKG Marketplace</b>A cross-region marketplace for collectible shoes, clothing and jewelry, on web, iOS and Android.</li>
+    <li><b>Daily Pharmacie</b>Pharmacy commerce that grows from one shop to a B2B trading platform with tiered pricing.</li>
+    <li><b><a href="https://github.com/codehand/gapi">gapi</a></b>A desktop API client that keeps saved requests and credentials encrypted.</li>
+  </ul></div></div>
+<section class="end" id="contact">
+  <div class="wrap top"><h2>Have a process to fix or a product to start?</h2>
+    <a class="mail" href="mailto:tamthanh770@gmail.com">tamthanh770@gmail.com</a><br>
+    <a class="btn" href="../#process">Try it with your problem</a>
+    <div class="sit"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>Mofy, Ho Chi Minh City</span><a href="https://github.com/codehand">GitHub</a><a href="https://www.linkedin.com/in/mofy-nguyen">LinkedIn</a><a href="../pages/mission.html">Agent console</a></div></footer>
+</body>
+</html>
