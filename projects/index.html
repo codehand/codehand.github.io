@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects by Mofy</title>
-<meta name="description" content="Five projects built with AI agents: what the problem was, what holds each one together, and where it is now.">
+<meta name="description" content="Six projects built with AI agents: what the problem was, what holds each one together, and where it is now.">
 <meta property="og:title" content="Projects by Mofy">
 <meta property="og:description" content="What the problem was, what holds each one together, and where it is now.">
 <meta property="og:type" content="website">
@@ -69,6 +69,7 @@ img,svg{display:block}
 .orchid{background:var(--pnk);color:var(--ink)}
 .waffle{background:var(--vio)}.waffle dd{color:#e9e4ff}
 .brain{background:var(--sky);color:var(--ink)}
+.okc{background:var(--grn);color:var(--ink)}
 .flip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip .pic{order:2}
 .older{background:var(--ink);padding-block:clamp(52px,6vw,88px)}
 .older ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:26px}
@@ -116,7 +117,7 @@ img,svg{display:block}
   <div class="wrap">
     <div class="top1"><h1>What came off the line</h1>
     <div><p>For each project: the problem, what holds it together, and where it is now.</p>
-    <nav class="jump" aria-label="Projects"><a href="#agentic-kanban">agentic-kanban</a><a href="#tread-and-mortar">Tread & Mortar</a><a href="#dendrobium">Dendrobium</a><a href="#cuddly-waffle">Cuddly Waffle</a><a href="#com-brain">com-brain</a><a href="#earlier">Shipped earlier</a></nav></div></div>
+    <nav class="jump" aria-label="Projects"><a href="#agentic-kanban">agentic-kanban</a><a href="#tread-and-mortar">Tread & Mortar</a><a href="#dendrobium">Dendrobium</a><a href="#cuddly-waffle">Cuddly Waffle</a><a href="#com-brain">com-brain</a><a href="#okc">okc</a><a href="#earlier">Shipped earlier</a></nav></div></div>
     <div class="perch"><svg class="cat" viewBox="-36 -78 84 80" aria-hidden="true"><g transform="translate(19 -9)"><path class="tail" d="M0 0q21 2 24-24" fill="none" stroke="#0c0a33" stroke-width="8" stroke-linecap="round"/></g><path d="M-25 0v-28q8-12 22-12t22 15V0z" fill="#0c0a33"/><path d="M-34-48l-2-26 15 10h14l15-10-2 26q-4 16-20 16t-20-16z" fill="#0c0a33"/><g class="eye" style="transform-origin:-14px -50px"><circle cx="-21" cy="-50" r="4.2" fill="#ffbc5e"/><circle cx="-7" cy="-50" r="4.2" fill="#ffbc5e"/></g></svg></div>
   </div>
 </header>
@@ -159,6 +160,13 @@ img,svg{display:block}
       <div><dt>What holds it</dt><dd>Each project has its own memory and each account its own rights. The server refuses anything outside them.</dd></div>
       <div><dt>Where it is now</dt><dd>Public on GitHub, and running on my own machine for Claude Code and Codex. Built on Cognee, PostgreSQL and MCP.</dd></div></dl>
       <a class="link" href="https://github.com/codehand/com-brain">Read the code</a></div>
+  </div></article>
+  <article class="job okc flip" id="okc"><div class="wrap">
+    <div class="pic"><img src="../assets/work/okc-cut.svg" width="1440" height="536" loading="lazy" alt="The letters O, K and C as stacks of books. Two robots send the same note along a belt, a paw stamp comes down on it, and it becomes a book in the letter C."></div>
+    <div><h2>okc</h2><dl>
+      <div><dt>Problem</dt><dd>Coding agents work out the same things about a project again and again, because each session forgets the last one.</dd></div>
+      <div><dt>What holds it</dt><dd>A finding is trusted when two different sessions have made it, or when a person accepts it. It has 1,120 tests.</dd></div>
+      <div><dt>Where it is now</dt><dd>In use in one workspace with Claude Code since December 2026. Whether it saves the agents work is still being measured. The code is private.</dd></div></dl></div>
   </div></article>
   <div class="older" id="earlier"><div class="wrap"><h2>Shipped earlier</h2><ul>
     <li><b>TKG Marketplace</b>A cross-region marketplace for collectible shoes, clothing and jewelry, on web, iOS and Android.</li>
